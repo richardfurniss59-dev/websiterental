@@ -153,6 +153,26 @@ function statsTable(rows, head) {
     .join("")}</tbody></table>`;
 }
 
+function leadActionButtons(ld) {
+  const btns = [];
+  const subj = `Re: Your Free Website Preview — ${ld.business_name} (${ld.ref_code})`;
+  const body = `Hi ${ld.contact_name || "there"},\n\nThanks for requesting a free live website preview for ${ld.business_name} (Ref ${ld.ref_code}).\n\nI've reviewed your brief and would love to confirm a couple of quick details before sending your private preview link:\n\nBest regards,\nRichard Furniss\nWebsiteRental · A SystemsHire Company\nhttps://websiterental.co.nz`;
+  if (ld.email) {
+    const gmailUrl = `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(ld.email)}&su=${encodeURIComponent(subj)}&body=${encodeURIComponent(body)}`;
+    const mailtoUrl = `mailto:${encodeURIComponent(ld.email)}?subject=${encodeURIComponent(subj)}&body=${encodeURIComponent(body)}`;
+    btns.push(`<a class="btn btn-xs" href="${esc(gmailUrl)}" target="_blank" rel="noopener">Reply in Gmail ↗</a>`);
+    btns.push(`<a class="btn btn-ghost btn-xs" href="${esc(mailtoUrl)}">Email App</a>`);
+  }
+  if (ld.phone) {
+    const cleanPhone = String(ld.phone).replace(/[^\d+]/g, "");
+    if (cleanPhone) {
+      btns.push(`<a class="btn btn-ghost btn-xs" href="tel:${esc(cleanPhone)}">Call</a>`);
+      btns.push(`<a class="btn btn-ghost btn-xs" href="sms:${esc(cleanPhone)}">Text</a>`);
+    }
+  }
+  return btns.length ? `<div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:8px">${btns.join("")}</div>` : "";
+}
+
 export function sitePage(site, s, { profile, requests = [], leads = [], postBase, adminBase, flash } = {}) {
   const t = s.sum.thisWeek;
   const l = s.sum.lastWeek;
@@ -192,13 +212,24 @@ export function sitePage(site, s, { profile, requests = [], leads = [], postBase
   const leadsBlock = leads.length
     ? `<div class="box" style="margin-top:16px;overflow-x:auto">
         <h2>Recent Website Enquiries <span class="tag">${leads.length} logged</span></h2>
-        <table><thead><tr><th>Business / Contact</th><th>Vertical &amp; Market</th><th>Plan / Goal</th><th class="n">Status</th></tr></thead><tbody>${leads
+        <table><thead><tr><th>Business &amp; Quick Reply</th><th>Vertical &amp; Market</th><th>Plan &amp; Goal</th><th class="n">Status</th></tr></thead><tbody>${leads
           .map(
             (ld) => `<tr>
-            <td><strong>${esc(ld.business_name)}</strong> <span class="muted">(${esc(ld.ref_code)})</span><br><span class="muted">${esc(ld.contact_name || "")} · ${esc(ld.email || ld.phone)}</span></td>
-            <td>${esc(ld.vertical)} · ${esc(ld.country)}</td>
-            <td>${esc(ld.plan)} · ${esc(ld.interest.replace(/_/g, " "))}</td>
-            <td class="n">${statusTag(ld.status)}</td>
+            <td>
+              <strong>${esc(ld.business_name)}</strong> <span class="muted">(${esc(ld.ref_code)})</span>
+              <br><span class="muted">${esc(ld.contact_name || "")}${ld.email ? ` · ${esc(ld.email)}` : ""}${ld.phone ? ` · ${esc(ld.phone)}` : ""}</span>
+              ${ld.notes ? `<br><span style="font-size:12.5px;color:#D5E0DA">${esc(ld.notes)}</span>` : ""}
+              ${leadActionButtons(ld)}
+            </td>
+            <td>${esc(ld.vertical)}<br><span class="muted">${esc(ld.country)} (${esc(ld.currency)})</span></td>
+            <td>${esc(ld.plan)}<br><span class="muted">${esc(ld.interest.replace(/_/g, " "))}</span></td>
+            <td class="n">${
+              adminBase
+                ? `<form method="post" action="${esc(adminBase)}/leads/${ld.id}" style="display:flex;gap:6px;justify-content:flex-end;align-items:center"><select name="status" style="width:auto;padding:5px 8px;font-size:12.5px">${["new", "preview_building", "preview_sent", "active_client", "systemshire_qualified", "archived"]
+                    .map((st) => `<option value="${st}"${ld.status === st ? " selected" : ""}>${st.replace(/_/g, " ")}</option>`)
+                    .join("")}</select><button class="btn btn-xs" type="submit">Save</button></form>`
+                : statusTag(ld.status)
+            }</td>
           </tr>`
           )
           .join("")}</tbody></table>
@@ -345,7 +376,12 @@ export function adminPage(rows, leads, requests, base, flash = "") {
     ? leads
         .map(
           (ld) => `<tr>
-          <td><strong>${esc(ld.business_name)}</strong> <span class="muted">${esc(ld.ref_code)}</span><br><span class="muted">${esc(ld.contact_name || "")} · ${esc(ld.email || "")} ${esc(ld.phone || "")}</span>${ld.notes ? `<br><span style="font-size:12.5px;color:#D5E0DA">${esc(ld.notes)}</span>` : ""}</td>
+          <td>
+            <strong>${esc(ld.business_name)}</strong> <span class="muted">${esc(ld.ref_code)}</span>
+            <br><span class="muted">${esc(ld.contact_name || "")}${ld.email ? ` · ${esc(ld.email)}` : ""}${ld.phone ? ` · ${esc(ld.phone)}` : ""}</span>
+            ${ld.notes ? `<br><span style="font-size:12.5px;color:#D5E0DA">${esc(ld.notes)}</span>` : ""}
+            ${leadActionButtons(ld)}
+          </td>
           <td>${esc(ld.vertical)}<br><span class="muted">${esc(ld.country)} (${esc(ld.currency)})</span></td>
           <td>${esc(ld.plan)}<br><span class="muted">${esc(ld.interest.replace(/_/g, " "))}</span></td>
           <td>

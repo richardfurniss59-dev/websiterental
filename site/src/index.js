@@ -1,5 +1,10 @@
 // WebsiteRental — by SystemsHire (websiterental-site Worker)
-// Serves static assets, clean routes, SEO files, and D1-backed /api/enquiry capture.
+// Serves static assets, clean routes, SEO files, D1-backed /api/enquiry capture,
+// and instant Cloudflare Email Routing alerts to richardfurniss59@gmail.com.
+import { EmailMessage } from "cloudflare:email";
+
+const ALERT_FROM = "alerts@websiterental.co.nz";
+const ALERT_TO = "richardfurniss59@gmail.com";
 
 const SECURITY_HEADERS = {
   "X-Content-Type-Options": "nosniff",
@@ -47,6 +52,32 @@ const nzDay = (d = new Date()) =>
 
 function cleanStr(v, max = 200) {
   return String(v ?? "").trim().replace(/\s+/g, " ").slice(0, max);
+}
+
+function cleanHeader(v) {
+  return String(v ?? "").replace(/[\r\n]+/g, " ").trim();
+}
+
+async function sendAlertEmail(env, { subject, replyTo, text }) {
+  if (!env.EMAIL) return { sent: false, reason: "no_binding" };
+  try {
+    const msgId = `<${crypto.randomUUID()}@websiterental.co.nz>`;
+    const headers = [
+      `From: WebsiteRental Alerts <${ALERT_FROM}>`,
+      `To: <${ALERT_TO}>`,
+      ...(replyTo && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(replyTo) ? [`Reply-To: ${cleanHeader(replyTo)}`] : []),
+      `Subject: ${cleanHeader(subject)}`,
+      `Date: ${new Date().toUTCString()}`,
+      `Message-ID: ${msgId}`,
+      `MIME-Version: 1.0`,
+      `Content-Type: text/plain; charset="utf-8"`
+    ];
+    const raw = `${headers.join("\r\n")}\r\n\r\n${text}\r\n`;
+    await env.EMAIL.send(new EmailMessage(ALERT_FROM, ALERT_TO, raw));
+    return { sent: true };
+  } catch (err) {
+    return { sent: false, error: String(err?.message || err) };
+  }
 }
 
 function makeRefCode() {
@@ -154,6 +185,32 @@ async function handleEnquiry(request, env) {
     return jsonReply({ ok: false, error: "Could not save enquiry right now. Please email richard@websiterental.co.nz." }, 500);
   }
 
+  const mailResult = await sendAlertEmail(env, {
+    subject: `[WebsiteRental Lead ${ref_code}] ${business_name} (${vertical} · ${country})`,
+    replyTo: email,
+    text: [
+      `New Free Preview Request on websiterental.co.nz`,
+      `================================================`,
+      `Ref Code:       ${ref_code}`,
+      `Business:       ${business_name}`,
+      `Contact Name:   ${contact_name || "(not provided)"}`,
+      `Email:          ${email || "(not provided)"}`,
+      `Phone:          ${phone || "(not provided)"}`,
+      `Vertical:       ${vertical}`,
+      `Country:        ${country} (viewed in ${currency})`,
+      `Preferred Plan: ${plan}`,
+      `Primary Goal:   ${interest.replace(/_/g, " ")}`,
+      `Current URL:    ${current_url || "(none)"}`,
+      ``,
+      `Notes:`,
+      notes || "(none)",
+      ``,
+      `Hit Reply in Gmail to email ${contact_name || business_name} directly,`,
+      `or manage this lead in your Admin Command Centre:`,
+      `https://portal.websiterental.co.nz/admin`
+    ].join("\n")
+  });
+
   return jsonReply(
     {
       ok: true,
@@ -161,6 +218,7 @@ async function handleEnquiry(request, env) {
       business_name,
       plan,
       vertical,
+      alert_emailed: mailResult.sent,
       message: "Your private preview brief is logged. We'll prepare your live concept and send your private link."
     },
     201

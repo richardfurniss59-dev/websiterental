@@ -5,15 +5,40 @@
 //   - /admin (operator Email + Passcode sign-in with HMAC-SHA256 HttpOnly 30-day session cookie)
 //   - /a/<ADMIN_TOKEN> (legacy secret-URL admin backup)
 
+import { EmailMessage } from "cloudflare:email";
 import { BEACON } from "./beacon.js";
 import { adminPage, adminLoginPage, sitePage, linkPage, landingPage } from "./pages.js";
 
+const ALERT_FROM = "alerts@websiterental.co.nz";
+const ALERT_TO = "richardfurniss59@gmail.com";
 const KINDS = new Set(["view", "call", "sms", "email", "form"]);
 const BOT = /bot|crawl|spider|slurp|preview|monitor|headless|lighthouse|pingdom|uptime|curl|wget|python|node-fetch/i;
 const DAY = 86_400_000;
 const SESSION_COOKIE = "wr_admin_session";
 const SESSION_TTL_SEC = 60 * 60 * 24 * 30; // 30 days
 const DEFAULT_ADMIN_EMAILS = new Set(["richard@websiterental.co.nz", "richardfurniss59@gmail.com"]);
+
+async function sendPortalAlert(env, { subject, text }) {
+  if (!env.EMAIL) return;
+  try {
+    const cleanSub = String(subject || "").replace(/[\r\n]+/g, " ").trim();
+    const raw = [
+      `From: WebsiteRental Portal <${ALERT_FROM}>`,
+      `To: <${ALERT_TO}>`,
+      `Subject: ${cleanSub}`,
+      `Date: ${new Date().toUTCString()}`,
+      `Message-ID: <${crypto.randomUUID()}@websiterental.co.nz>`,
+      `MIME-Version: 1.0`,
+      `Content-Type: text/plain; charset="utf-8"`,
+      ``,
+      text,
+      ``
+    ].join("\r\n");
+    await env.EMAIL.send(new EmailMessage(ALERT_FROM, ALERT_TO, raw));
+  } catch {
+    // Non-blocking: D1 write already succeeded
+  }
+}
 
 export const nzDay = (d = new Date()) =>
   new Intl.DateTimeFormat("en-CA", { timeZone: "Pacific/Auckland" }).format(d);
@@ -275,7 +300,8 @@ function isAdmin(env, token) {
   return Boolean(env.ADMIN_TOKEN && env.ADMIN_TOKEN.length >= 20 && safeEqual(token, env.ADMIN_TOKEN));
 }
 
-async function handleClientPost(db, site, action, request, redirectTo) {
+async function handleClientPost(env, site, action, request, redirectTo) {
+  const db = env.DB;
   const now = new Date().toISOString();
   if (action === "/requests") {
     const fd = await request.formData();
@@ -289,6 +315,22 @@ async function handleClientPost(db, site, action, request, redirectTo) {
         )
         .bind(site.id, category, title, details, now, now)
         .run();
+      await sendPortalAlert(env, {
+        subject: `[WebsiteRental Change Request] ${site.name}: ${title}`,
+        text: [
+          `New Website Change Request submitted in Client Portal`,
+          `====================================================`,
+          `Site:     ${site.name} (${site.domain})`,
+          `Category: ${category}`,
+          `Request:  ${title}`,
+          ``,
+          `Details:`,
+          details || "(none)",
+          ``,
+          `Manage & reply with a client-visible note:`,
+          `https://portal.websiterental.co.nz/admin`
+        ].join("\n")
+      });
     }
     return redirect(`${redirectTo}?ok=req`);
   }
@@ -306,6 +348,18 @@ async function handleClientPost(db, site, action, request, redirectTo) {
         )
         .bind(site.id, now)
     ]);
+    await sendPortalAlert(env, {
+      subject: `[URGENT · SystemsHire Upgrade Signal] ${site.name} requested Pillar 3-5 migration`,
+      text: [
+        `A WebsiteRental client clicked "Request SystemsHire Migration" inside their portal!`,
+        `===================================================================================`,
+        `Site:   ${site.name} (${site.domain})`,
+        `Stage:  Updated automatically to ready_for_pillar_3`,
+        ``,
+        `Open Admin Command Centre:`,
+        `https://portal.websiterental.co.nz/admin/${site.id}`
+      ].join("\n")
+    });
     return redirect(`${redirectTo}?ok=upgrade`);
   }
   return html(landingPage("Not found."), 404);
@@ -439,7 +493,7 @@ async function handleAdminRoute(request, env, url, base, rest) {
     }
 
     if ((sub === "/requests" || sub === "/upgrade") && method === "POST") {
-      return handleClientPost(env.DB, site, sub, request, siteBase);
+      return handleClientPost(env, site, sub, request, siteBase);
     }
   }
 
@@ -494,7 +548,7 @@ export default {
 
       const postBase = `/p/${token}`;
       if (action && method === "POST") {
-        return handleClientPost(env.DB, site, action, request, postBase);
+        return handleClientPost(env, site, action, request, postBase);
       }
       if (!action && method === "GET") {
         const ok = url.searchParams.get("ok");

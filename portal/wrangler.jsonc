@@ -10,5 +10,11 @@
       "database_name": "websiterental-portal",
       "database_id": "819b0125-5956-449c-bf0d-218dbc764beb"
     }
+  ],
+  "send_email": [
+    {
+      "name": "EMAIL",
+      "destination_address": "richardfurniss59@gmail.com"
+    }
   ]
 }
