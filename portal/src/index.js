@@ -260,6 +260,12 @@ export default {
     if (path === "/robots.txt") {
       return new Response("User-agent: *\nDisallow: /\n", { headers: { "content-type": "text/plain" } });
     }
+    if (path === "/favicon.ico" || path === "/favicon.svg") {
+      const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="#0F241D"/><rect x="4" y="4" width="56" height="56" rx="11" fill="none" stroke="#C99335" stroke-opacity="0.45" stroke-width="1.5"/><path d="M16 20h6.2l4.8 16.8L32 20h5.4l4.8 16.8L47 20h5.6l-7.8 25h-5.4l-4.7-16.2L30 45h-5.4L16 20z" fill="#F5F2EB"/><circle cx="51" cy="43" r="3.5" fill="#C99335"/></svg>`;
+      return new Response(svg, {
+        headers: { "content-type": "image/svg+xml", "cache-control": "public, max-age=86400" }
+      });
+    }
     if (path === "/api/health") {
       return new Response(JSON.stringify({ ok: true, service: "websiterental-portal", version: "2.0.0" }), {
         headers: { "content-type": "application/json; charset=utf-8" }

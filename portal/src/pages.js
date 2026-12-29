@@ -34,7 +34,7 @@ a{color:var(--brass);text-decoration:none}a:hover{text-decoration:underline}
 .wrap{max-width:1120px;margin:0 auto;padding:24px 18px 72px}
 .topbar{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;padding-bottom:16px;margin-bottom:22px;border-bottom:1px solid var(--border)}
 .brand{display:inline-flex;align-items:center;gap:10px;color:var(--text);text-decoration:none}
-.mark{width:34px;height:34px;border-radius:9px;background:var(--surface2);border:1px solid rgba(201,147,53,.45);display:grid;place-items:center;font-family:Georgia,serif;font-weight:700;font-size:17px}
+.mark{width:34px;height:34px;border-radius:9px;background:var(--surface2);border:1px solid rgba(201,147,53,.45);display:inline-flex;align-items:center;justify-content:center;font-family:Georgia,serif;font-weight:700;font-size:17px;line-height:1}
 .mark span{color:var(--brass)}
 .brand-t strong{display:block;font-size:16px;line-height:1.1}.brand-t strong em{font-style:normal;color:var(--brass)}
 .brand-t small{display:block;font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}

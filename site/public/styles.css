@@ -145,11 +145,13 @@ a {
   border-radius: 9px;
   background: var(--forest-soft);
   border: 1px solid rgba(201, 147, 53, 0.5);
-  display: grid;
-  place-items: center;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   font-family: var(--font-serif);
   font-weight: 700;
   font-size: 18px;
+  line-height: 1;
   color: var(--ink-on-dark);
   letter-spacing: -0.02em;
 }
