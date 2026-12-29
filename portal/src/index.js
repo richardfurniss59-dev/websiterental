@@ -59,8 +59,12 @@ function getCookie(request, name) {
   return "";
 }
 
+function adminSecretPass(env) {
+  return env.ADMIN_PASSCODE || env.ADMIN_PASSWORD || "";
+}
+
 function sessionSigningKey(env) {
-  return `wr-portal-session-v1:${env.ADMIN_PASSCODE || ""}:${env.ADMIN_TOKEN || ""}`;
+  return `wr-portal-session-v1:${adminSecretPass(env)}:${env.ADMIN_TOKEN || ""}`;
 }
 
 async function makeSessionValue(env, email) {
@@ -71,7 +75,7 @@ async function makeSessionValue(env, email) {
 }
 
 async function hasValidAdminSession(request, env) {
-  if (!env.ADMIN_PASSCODE && !env.ADMIN_TOKEN) return false;
+  if (!adminSecretPass(env) && !env.ADMIN_TOKEN) return false;
   const raw = getCookie(request, SESSION_COOKIE);
   if (!raw) return false;
   const parts = raw.split("|");
@@ -93,7 +97,8 @@ function isAllowedAdminEmail(env, email) {
 function isAdminPasscodeValid(env, passcode) {
   const p = String(passcode || "");
   if (!p) return false;
-  const okPass = Boolean(env.ADMIN_PASSCODE && env.ADMIN_PASSCODE.length >= 6 && safeEqual(p, env.ADMIN_PASSCODE));
+  const pass = adminSecretPass(env);
+  const okPass = Boolean(pass && pass.length >= 6 && safeEqual(p, pass));
   const okTok = Boolean(env.ADMIN_TOKEN && env.ADMIN_TOKEN.length >= 20 && safeEqual(p, env.ADMIN_TOKEN));
   return okPass || okTok;
 }
@@ -536,7 +541,7 @@ export default {
     m = path.match(/^\/admin(?:\/(.*))?$/);
     if (m) {
       if (!(await hasValidAdminSession(request, env))) {
-        if (method === "GET") return html(adminLoginPage(), 200);
+        if (method === "GET" || method === "HEAD") return html(adminLoginPage(), 200);
         return redirect("/admin");
       }
       const rest = (m[1] || "").replace(/\/$/, "");
