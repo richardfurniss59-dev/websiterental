@@ -1,0 +1,14 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "websiterental-portal",
+  "account_id": "67c70e3ab2aeaa90bec9a8d6c3fd8373",
+  "main": "src/index.js",
+  "compatibility_date": "2026-11-13",
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "websiterental-portal",
+      "database_id": "819b0125-5956-449c-bf0d-218dbc764beb"
+    }
+  ]
+}

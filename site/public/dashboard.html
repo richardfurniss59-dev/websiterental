@@ -1,0 +1,226 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Live Client Dashboard | WebsiteRental by SystemsHire</title>
+  <meta name="description" content="Explore the interactive WebsiteRental Pillar 2 Digital Intelligence Dashboard: weekly visits, call/SMS/email/form tracking, Lead Inbox, Change Request queue, and SystemsHire upgrade advisor.">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700&family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css">
+  <script defer src="https://portal.websiterental.co.nz/b.js" data-site="websiterental"></script>
+</head>
+<body>
+
+  <div class="parent-strip">
+    <div class="container parent-strip-inner">
+      <div><strong>WebsiteRental Portal</strong> — Pillar 2 Digital Intelligence included with every rented website.</div>
+      <a href="https://systemshire.com" target="_blank" rel="noopener">Explore Parent Platform: systemshire.com ↗</a>
+    </div>
+  </div>
+
+  <header class="site-header">
+    <div class="container nav-bar">
+      <a href="/" class="brand-lockup">
+        <span class="brand-mark">W<span>.</span></span>
+        <span class="brand-words">
+          <span class="brand-name">Website<em>Rental</em></span>
+          <span class="brand-sub">A SystemsHire Company</span>
+        </span>
+      </a>
+      <nav aria-label="Primary navigation">
+        <ul class="nav-links">
+          <li><a href="/industries">Industries</a></li>
+          <li><a href="/#platform">SystemsHire Bridge</a></li>
+          <li><a href="/dashboard" aria-current="page">Live Dashboard</a></li>
+          <li><a href="/plans">Plans &amp; Pricing</a></li>
+          <li><a href="https://systemshire.com" target="_blank" rel="noopener" class="nav-parent">SystemsHire ↗</a></li>
+        </ul>
+      </nav>
+      <div class="nav-actions">
+        <a href="/#preview" class="btn btn-brass btn-sm btn-desktop">Claim Free Preview →</a>
+        <button id="nav-toggle" class="nav-toggle" type="button" aria-expanded="false" aria-label="Toggle menu">Menu</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="page-hero dark-section">
+      <div class="container">
+        <span class="eyebrow">Pillar 2 · Digital Intelligence Workspace</span>
+        <h1>A real dashboard built for operators — not marketers.</h1>
+        <p class="lead">
+          No complex Google Analytics menus. No tracking cookies. Switch between three interactive industry workspaces below, advance lead statuses, or queue a live change request to see exactly what every WebsiteRental client gets.
+        </p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="dash-shell">
+          <div class="dash-topbar">
+            <div>
+              <strong id="dm-name" style="font-size:18px;display:block">Apex Electrical &amp; HVAC</strong>
+              <span id="dm-meta" style="font-size:12.5px;color:#9BB0A5;font-family:var(--font-mono)">apexelectrical-hvac.example · New Zealand / Australia · Silver · $109 NZD/mo</span>
+            </div>
+            <div class="dash-switcher" role="group" aria-label="Choose interactive demo business">
+              <button type="button" class="dash-pill" aria-pressed="true" data-demo-ws="trades">Field Trades Demo</button>
+              <button type="button" class="dash-pill" aria-pressed="false" data-demo-ws="workshops">Workshop &amp; Marine Demo</button>
+              <button type="button" class="dash-pill" aria-pressed="false" data-demo-ws="hire">Equipment Hire Demo</button>
+            </div>
+          </div>
+
+          <div class="dash-body">
+            <!-- KPI Row -->
+            <div class="kpi-grid">
+              <div class="kpi-card">
+                <small>Visits This Week</small>
+                <div id="dm-visits" class="kpi-val">418</div>
+                <span id="dm-visits-delta" class="kpi-delta">+19% vs last week</span>
+              </div>
+              <div class="kpi-card">
+                <small>Calls &amp; Enquiries</small>
+                <div id="dm-enquiries" class="kpi-val">27</div>
+                <span id="dm-enquiries-delta" class="kpi-delta">+24% vs last week</span>
+              </div>
+              <div class="kpi-card">
+                <small>Enquiry Conversion</small>
+                <div id="dm-conv" class="kpi-val">6.5%</div>
+                <span id="dm-breakdown" class="kpi-delta" style="color:#B8C7BF;font-weight:500">14 calls · 6 texts · 3 emails · 4 forms</span>
+              </div>
+              <div class="kpi-card">
+                <small>Monthly Updates Remaining</small>
+                <div id="dm-updates" class="kpi-val">2 / 3</div>
+                <span id="dm-updates-sub" class="kpi-delta" style="color:#DFC38D">1 used this month · 99.98% uptime</span>
+              </div>
+            </div>
+
+            <!-- Row 2: 12-Week Chart + Live Lead Inbox -->
+            <div class="dash-columns" style="margin-bottom:18px">
+              <div class="dash-panel">
+                <h3>
+                  <span>12-Week Traffic &amp; Enquiries</span>
+                  <span class="dash-badge">PRIVACY-FIRST · D1 BACKED</span>
+                </h3>
+                <div id="dm-chart"></div>
+                <div style="display:flex;gap:18px;font-size:12.5px;color:#B8C7BF;margin-top:8px">
+                  <span><span style="color:#C99335">●</span> Website Visits</span>
+                  <span><span style="color:#6EE7B7">●</span> Calls, Texts, Emails &amp; Form Leads</span>
+                </div>
+              </div>
+
+              <div class="dash-panel">
+                <h3>
+                  <span>Live Enquiry Inbox</span>
+                  <span class="dash-badge">CLICK STATUS CHIP TO ADVANCE</span>
+                </h3>
+                <table class="dash-table">
+                  <thead><tr><th>Enquiry</th><th>Channel</th><th class="num">Stage</th></tr></thead>
+                  <tbody id="dm-leads"></tbody>
+                </table>
+              </div>
+            </div>
+
+            <!-- Row 3: Top Pages, Top Sources, Change Request Queue -->
+            <div class="dash-columns">
+              <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px">
+                <div class="dash-panel">
+                  <h3><span>Top Pages</span><span class="dash-badge">4 WEEKS</span></h3>
+                  <table class="dash-table">
+                    <thead><tr><th>Path</th><th class="num">Views</th></tr></thead>
+                    <tbody id="dm-pages"></tbody>
+                  </table>
+                </div>
+                <div class="dash-panel">
+                  <h3><span>Where Visitors Came From</span><span class="dash-badge">4 WEEKS</span></h3>
+                  <table class="dash-table">
+                    <thead><tr><th>Source</th><th class="num">Views</th></tr></thead>
+                    <tbody id="dm-refs"></tbody>
+                  </table>
+                </div>
+              </div>
+
+              <!-- Interactive Change Request Composer -->
+              <div class="dash-panel">
+                <h3>
+                  <span>Website Change Request Queue</span>
+                  <span class="dash-badge">TRY SUBMITTING ONE</span>
+                </h3>
+                <form id="demo-request-form" style="display:grid;grid-template-columns:1fr auto;gap:8px;margin-bottom:12px">
+                  <input id="demo-req-title" class="dark-input" type="text" required placeholder="e.g. Update winter callout hours or add fleet photo...">
+                  <select id="demo-req-cat" class="dark-input" style="width:auto">
+                    <option value="Content">Content</option>
+                    <option value="Photos">Photos</option>
+                    <option value="Services">Services</option>
+                    <option value="Pricing">Pricing</option>
+                  </select>
+                  <button type="submit" class="btn btn-brass btn-sm" style="grid-column:1 / -1">Queue Website Update (Live Demo)</button>
+                </form>
+                <div id="demo-req-feedback" style="font-size:12.5px;color:#6EE7B7;min-height:18px;margin-bottom:8px"></div>
+                <table class="dash-table">
+                  <thead><tr><th>Request</th><th class="num">Status</th></tr></thead>
+                  <tbody id="dm-requests"></tbody>
+                </table>
+              </div>
+            </div>
+
+            <!-- SystemsHire Upgrade Bridge inside Dashboard -->
+            <div style="margin-top:18px;background:rgba(201,147,53,0.1);border:1px solid rgba(201,147,53,0.4);border-radius:14px;padding:20px 22px;display:flex;justify-content:space-between;align-items:center;gap:18px;flex-wrap:wrap">
+              <div style="max-width:66ch">
+                <strong id="dm-upgrade-title" style="display:block;font-size:16px;color:#F3CA7A;margin-bottom:4px">Ready for SystemsHire Pillar 3: Workforce &amp; Compliance</strong>
+                <p id="dm-upgrade-copy" style="margin:0;font-size:14px;color:#E2EBE6"></p>
+              </div>
+              <a href="https://systemshire.com" target="_blank" rel="noopener" class="btn btn-brass btn-sm">Explore SystemsHire Pillar 3 ↗</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Existing Client Portal Launcher -->
+        <div style="margin-top:36px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:22px">
+          <div class="form-card" style="padding:26px">
+            <span class="eyebrow">Existing Clients</span>
+            <h3 style="margin-bottom:10px;color:var(--forest)">Open Your Private Client Portal</h3>
+            <p style="margin:0 0 16px;font-size:14.5px;color:var(--ink-muted)">
+              Already renting a site with us? Paste your private client portal link or token below to jump straight into your live Cloudflare D1 dashboard.
+            </p>
+            <form id="portal-launch-form" style="display:flex;flex-direction:column;gap:10px">
+              <label for="portal-token-input" class="sr-only">Private client portal link or token</label>
+              <input id="portal-token-input" type="text" placeholder="Paste https://portal.websiterental.co.nz/p/... or token" style="padding:12px 14px;border-radius:10px;border:1.5px solid var(--border);font:inherit;font-size:14.5px">
+              <button type="submit" class="btn btn-forest btn-sm">Open Live Portal →</button>
+              <div id="portal-launch-err" style="font-size:13px;color:var(--danger);min-height:18px"></div>
+            </form>
+          </div>
+
+          <div class="form-card" style="padding:26px;background:var(--forest-deep);color:var(--ink-on-dark);border-color:var(--border-dark)">
+            <span class="eyebrow" style="color:var(--brass)">New to WebsiteRental?</span>
+            <h3 style="margin-bottom:10px;color:var(--ink-on-dark)">Get Your Own Site + Dashboard</h3>
+            <p style="margin:0 0 18px;font-size:14.5px;color:var(--ink-on-dark-muted)">
+              Every Bronze, Silver, and Gold rental includes this exact privacy-first dashboard, change-request queue, and direct SystemsHire upgrade path — with zero upfront build fee.
+            </p>
+            <a href="/#preview" class="btn btn-brass btn-sm">Claim Free Live Website Preview →</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-bottom" style="padding-top:0">
+        <div>© 2026 WebsiteRental · A SystemsHire Company.</div>
+        <div style="display:flex;gap:18px;flex-wrap:wrap">
+          <a href="/">Home</a>
+          <a href="/industries">Industries</a>
+          <a href="/plans">Plans</a>
+          <a href="https://systemshire.com" target="_blank" rel="noopener">SystemsHire ↗</a>
+          <a href="/privacy">Privacy</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="/app.js"></script>
+</body>
+</html>
