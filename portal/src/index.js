@@ -1,13 +1,19 @@
 // WebsiteRental Portal Worker — Pillar 2 Digital Intelligence + Admin Command Centre
-// Preserves 100% of existing /b.js, /hit, /p/<token>, /a/<ADMIN_TOKEN> routes and D1 analytics,
-// while adding Change Requests, Lead Inbox, Site Provisioning, and SystemsHire Upgrade Signals.
+// Supports:
+//   - /b.js & /hit (privacy-first zero-cookie analytics beacon)
+//   - /p/<token> (one-tap private Client Portal + Change Requests + SystemsHire upgrade)
+//   - /admin (operator Email + Passcode sign-in with HMAC-SHA256 HttpOnly 30-day session cookie)
+//   - /a/<ADMIN_TOKEN> (legacy secret-URL admin backup)
 
 import { BEACON } from "./beacon.js";
-import { adminPage, sitePage, linkPage, landingPage } from "./pages.js";
+import { adminPage, adminLoginPage, sitePage, linkPage, landingPage } from "./pages.js";
 
 const KINDS = new Set(["view", "call", "sms", "email", "form"]);
 const BOT = /bot|crawl|spider|slurp|preview|monitor|headless|lighthouse|pingdom|uptime|curl|wget|python|node-fetch/i;
 const DAY = 86_400_000;
+const SESSION_COOKIE = "wr_admin_session";
+const SESSION_TTL_SEC = 60 * 60 * 24 * 30; // 30 days
+const DEFAULT_ADMIN_EMAILS = new Set(["richard@websiterental.co.nz", "richardfurniss59@gmail.com"]);
 
 export const nzDay = (d = new Date()) =>
   new Intl.DateTimeFormat("en-CA", { timeZone: "Pacific/Auckland" }).format(d);
@@ -15,6 +21,18 @@ export const nzDay = (d = new Date()) =>
 export async function sha256(text) {
   const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(text));
   return [...new Uint8Array(buf)].map((b) => b.toString(16).padStart(2, "0")).join("");
+}
+
+async function hmacHex(secret, message) {
+  const key = await crypto.subtle.importKey(
+    "raw",
+    new TextEncoder().encode(secret),
+    { name: "HMAC", hash: "SHA-256" },
+    false,
+    ["sign"]
+  );
+  const sig = await crypto.subtle.sign("HMAC", key, new TextEncoder().encode(message));
+  return [...new Uint8Array(sig)].map((b) => b.toString(16).padStart(2, "0")).join("");
 }
 
 export function newToken() {
@@ -30,7 +48,57 @@ function safeEqual(a, b) {
   return r === 0;
 }
 
-const html = (body, status = 200) =>
+function getCookie(request, name) {
+  const raw = request.headers.get("cookie") || "";
+  for (const part of raw.split(";")) {
+    const idx = part.indexOf("=");
+    if (idx === -1) continue;
+    const k = part.slice(0, idx).trim();
+    if (k === name) return decodeURIComponent(part.slice(idx + 1).trim());
+  }
+  return "";
+}
+
+function sessionSigningKey(env) {
+  return `wr-portal-session-v1:${env.ADMIN_PASSCODE || ""}:${env.ADMIN_TOKEN || ""}`;
+}
+
+async function makeSessionValue(env, email) {
+  const exp = Math.floor(Date.now() / 1000) + SESSION_TTL_SEC;
+  const payload = `${email}|${exp}`;
+  const sig = await hmacHex(sessionSigningKey(env), payload);
+  return `${payload}|${sig}`;
+}
+
+async function hasValidAdminSession(request, env) {
+  if (!env.ADMIN_PASSCODE && !env.ADMIN_TOKEN) return false;
+  const raw = getCookie(request, SESSION_COOKIE);
+  if (!raw) return false;
+  const parts = raw.split("|");
+  if (parts.length !== 3) return false;
+  const [email, expStr, sig] = parts;
+  const exp = Number(expStr);
+  if (!Number.isFinite(exp) || exp < Math.floor(Date.now() / 1000)) return false;
+  const expected = await hmacHex(sessionSigningKey(env), `${email}|${expStr}`);
+  return safeEqual(sig, expected);
+}
+
+function isAllowedAdminEmail(env, email) {
+  const norm = String(email || "").trim().toLowerCase();
+  if (!norm) return false;
+  if (env.ADMIN_EMAIL && norm === String(env.ADMIN_EMAIL).trim().toLowerCase()) return true;
+  return DEFAULT_ADMIN_EMAILS.has(norm);
+}
+
+function isAdminPasscodeValid(env, passcode) {
+  const p = String(passcode || "");
+  if (!p) return false;
+  const okPass = Boolean(env.ADMIN_PASSCODE && env.ADMIN_PASSCODE.length >= 6 && safeEqual(p, env.ADMIN_PASSCODE));
+  const okTok = Boolean(env.ADMIN_TOKEN && env.ADMIN_TOKEN.length >= 20 && safeEqual(p, env.ADMIN_TOKEN));
+  return okPass || okTok;
+}
+
+const html = (body, status = 200, extraHeaders = {}) =>
   new Response(body, {
     status,
     headers: {
@@ -39,14 +107,15 @@ const html = (body, status = 200) =>
       "x-robots-tag": "noindex, nofollow",
       "referrer-policy": "no-referrer",
       "x-content-type-options": "nosniff",
-      "x-frame-options": "DENY"
+      "x-frame-options": "DENY",
+      ...extraHeaders
     }
   });
 
-const redirect = (location) =>
+const redirect = (location, extraHeaders = {}) =>
   new Response(null, {
     status: 303,
-    headers: { location, "cache-control": "no-store" }
+    headers: { location, "cache-control": "no-store", ...extraHeaders }
   });
 
 export function cleanPath(p) {
@@ -237,6 +306,141 @@ async function handleClientPost(db, site, action, request, redirectTo) {
   return html(landingPage("Not found."), 404);
 }
 
+async function handleAdminRoute(request, env, url, base, rest) {
+  const method = request.method;
+
+  // Portfolio Command Centre
+  if (!rest && method === "GET") {
+    const [{ results: sites }, { results: profiles }, { results: leads }, { results: requests }] = await Promise.all([
+      env.DB.prepare("SELECT * FROM sites ORDER BY hidden, name").all(),
+      env.DB.prepare("SELECT * FROM site_profiles").all(),
+      env.DB.prepare("SELECT * FROM leads ORDER BY id DESC LIMIT 40").all(),
+      env.DB.prepare("SELECT * FROM change_requests ORDER BY id DESC LIMIT 40").all()
+    ]);
+    const pMap = new Map((profiles || []).map((p) => [p.site_id, p]));
+    const rows = [];
+    for (const s of sites || []) {
+      rows.push({ site: s, stats: await siteStats(env.DB, s.id), profile: pMap.get(s.id) || null });
+    }
+    const ok = url.searchParams.get("ok");
+    const flash =
+      ok === "site"
+        ? "New client site added and beacon enabled."
+        : ok === "lead"
+        ? "Lead status updated."
+        : ok === "req"
+        ? "Change request updated."
+        : "";
+    return html(adminPage(rows, leads || [], requests || [], base, flash));
+  }
+
+  // Onboard new client site
+  if (rest === "sites" && method === "POST") {
+    const fd = await request.formData();
+    const id = String(fd.get("id") || "").trim().toLowerCase().replace(/[^a-z0-9-]/g, "").slice(0, 32);
+    const name = String(fd.get("name") || "").trim().slice(0, 100);
+    const domain = String(fd.get("domain") || "").trim().replace(/^https?:\/\//, "").replace(/\/.*$/, "").slice(0, 120);
+    const plan_tier = String(fd.get("plan_tier") || "Silver").trim();
+    const vertical = String(fd.get("vertical") || "trades").trim();
+    const country = String(fd.get("country") || "NZ").trim();
+    const limit = plan_tier === "Gold" ? 5 : plan_tier === "Bronze" ? 1 : 3;
+
+    if (id && name && domain) {
+      const origins = JSON.stringify([`https://${domain}`, `https://www.${domain}`]);
+      const today = nzDay();
+      await env.DB.batch([
+        env.DB.prepare(
+          "INSERT OR IGNORE INTO sites (id, name, domain, origins, hidden, created_at) VALUES (?, ?, ?, ?, 0, ?)"
+        ).bind(id, name, domain, origins, today),
+        env.DB.prepare(
+          "INSERT OR REPLACE INTO site_profiles (site_id, plan_tier, vertical, country, monthly_updates_limit, status, systemshire_stage, updated_at) VALUES (?, ?, ?, ?, ?, 'live', 'pillar_2', datetime('now'))"
+        ).bind(id, plan_tier, vertical, country, limit)
+      ]);
+    }
+    return redirect(`${base}?ok=site`);
+  }
+
+  // Update lead pipeline status
+  const leadMatch = rest.match(/^leads\/(\d+)$/);
+  if (leadMatch && method === "POST") {
+    const fd = await request.formData();
+    const status = String(fd.get("status") || "new").slice(0, 40);
+    await env.DB.prepare("UPDATE leads SET status = ?, updated_at = datetime('now') WHERE id = ?")
+      .bind(status, Number(leadMatch[1]))
+      .run();
+    return redirect(`${base}?ok=lead`);
+  }
+
+  // Update change request status & note
+  const reqMatch = rest.match(/^requests\/(\d+)$/);
+  if (reqMatch && method === "POST") {
+    const fd = await request.formData();
+    const status = String(fd.get("status") || "open").slice(0, 40);
+    const note = String(fd.get("admin_note") || "").trim().slice(0, 500);
+    await env.DB.prepare("UPDATE change_requests SET status = ?, admin_note = ?, updated_at = datetime('now') WHERE id = ?")
+      .bind(status, note, Number(reqMatch[1]))
+      .run();
+    return redirect(`${base}?ok=req`);
+  }
+
+  // Per-site admin routes
+  const siteMatch = rest.match(/^([\w-]{1,40})(\/link|\/requests|\/upgrade|\/profile)?$/);
+  if (siteMatch) {
+    const site = await getSite(env.DB, siteMatch[1]);
+    if (!site) return html(landingPage("No such site."), 404);
+    const sub = siteMatch[2] || "";
+    const siteBase = `${base}/${site.id}`;
+
+    if (!sub && method === "GET") {
+      const ok = url.searchParams.get("ok");
+      const flash =
+        ok === "profile"
+          ? "Site profile saved."
+          : ok === "req"
+          ? "Change request logged."
+          : ok === "upgrade"
+          ? "SystemsHire upgrade signal logged."
+          : "";
+      const [stats, profile, requests, leads] = await Promise.all([
+        siteStats(env.DB, site.id),
+        getProfile(env.DB, site.id),
+        getSiteRequests(env.DB, site.id),
+        getSiteLeads(env.DB, site.id)
+      ]);
+      return html(sitePage(site, stats, { profile, requests, leads, postBase: siteBase, adminBase: base, flash }));
+    }
+
+    if (sub === "/link" && method === "POST") {
+      const token = newToken();
+      await env.DB.prepare("UPDATE sites SET token_hash = ? WHERE id = ?")
+        .bind(await sha256(token), site.id)
+        .run();
+      return html(linkPage(site, `${url.origin}/p/${token}`, base));
+    }
+
+    if (sub === "/profile" && method === "POST") {
+      const fd = await request.formData();
+      const plan_tier = String(fd.get("plan_tier") || "Silver").slice(0, 30);
+      const vertical = String(fd.get("vertical") || "general").slice(0, 30);
+      const country = String(fd.get("country") || "NZ").slice(0, 40);
+      const limit = Math.max(1, Math.min(50, Number(fd.get("monthly_updates_limit") || 3)));
+      const stage = String(fd.get("systemshire_stage") || "pillar_2").slice(0, 40);
+      await env.DB.prepare(
+        "INSERT INTO site_profiles (site_id, plan_tier, vertical, country, monthly_updates_limit, status, systemshire_stage, updated_at) VALUES (?, ?, ?, ?, ?, 'live', ?, datetime('now')) ON CONFLICT(site_id) DO UPDATE SET plan_tier=excluded.plan_tier, vertical=excluded.vertical, country=excluded.country, monthly_updates_limit=excluded.monthly_updates_limit, systemshire_stage=excluded.systemshire_stage, updated_at=datetime('now')"
+      )
+        .bind(site.id, plan_tier, vertical, country, limit, stage)
+        .run();
+      return redirect(`${siteBase}?ok=profile`);
+    }
+
+    if ((sub === "/requests" || sub === "/upgrade") && method === "POST") {
+      return handleClientPost(env.DB, site, sub, request, siteBase);
+    }
+  }
+
+  return html(landingPage("Not found."), 404);
+}
+
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
@@ -267,7 +471,7 @@ export default {
       });
     }
     if (path === "/api/health") {
-      return new Response(JSON.stringify({ ok: true, service: "websiterental-portal", version: "2.0.0" }), {
+      return new Response(JSON.stringify({ ok: true, service: "websiterental-portal", version: "2.1.0" }), {
         headers: { "content-type": "application/json; charset=utf-8" }
       });
     }
@@ -305,141 +509,47 @@ export default {
       }
     }
 
-    // ---------- Admin Command Centre: /a/<ADMIN_TOKEN>... ----------
+    // ---------- Clean Admin Sign-In & Cookie Session: /admin ----------
+    if (path === "/admin/login" && method === "GET") {
+      if (await hasValidAdminSession(request, env)) return redirect("/admin");
+      return html(adminLoginPage());
+    }
+
+    if (path === "/admin/login" && method === "POST") {
+      const fd = await request.formData();
+      const email = String(fd.get("email") || "").trim().toLowerCase();
+      const passcode = String(fd.get("passcode") || "");
+      if (!isAllowedAdminEmail(env, email) || !isAdminPasscodeValid(env, passcode)) {
+        await new Promise((r) => setTimeout(r, 450));
+        return html(adminLoginPage("Invalid email or admin passcode. Check your Cloudflare ADMIN_PASSCODE secret and try again.", email), 401);
+      }
+      const val = await makeSessionValue(env, email);
+      const cookie = `${SESSION_COOKIE}=${encodeURIComponent(val)}; Path=/; HttpOnly; Secure; SameSite=Lax; Max-Age=${SESSION_TTL_SEC}`;
+      return redirect("/admin", { "set-cookie": cookie });
+    }
+
+    if (path === "/admin/logout" && method === "POST") {
+      const clear = `${SESSION_COOKIE}=; Path=/; HttpOnly; Secure; SameSite=Lax; Max-Age=0`;
+      return redirect("/admin", { "set-cookie": clear });
+    }
+
+    m = path.match(/^\/admin(?:\/(.*))?$/);
+    if (m) {
+      if (!(await hasValidAdminSession(request, env))) {
+        if (method === "GET") return html(adminLoginPage(), 200);
+        return redirect("/admin");
+      }
+      const rest = (m[1] || "").replace(/\/$/, "");
+      return handleAdminRoute(request, env, url, "/admin", rest);
+    }
+
+    // ---------- Legacy Token Admin URL Backup: /a/<ADMIN_TOKEN> ----------
     m = path.match(/^\/a\/([\w-]{20,128})(?:\/(.*))?$/);
     if (m) {
       if (!isAdmin(env, m[1])) return html(landingPage("Not found."), 404);
       const base = `/a/${m[1]}`;
       const rest = (m[2] || "").replace(/\/$/, "");
-
-      // GET /a/<token> — Portfolio Command Centre
-      if (!rest && method === "GET") {
-        const [{ results: sites }, { results: profiles }, { results: leads }, { results: requests }] = await Promise.all([
-          env.DB.prepare("SELECT * FROM sites ORDER BY hidden, name").all(),
-          env.DB.prepare("SELECT * FROM site_profiles").all(),
-          env.DB.prepare("SELECT * FROM leads ORDER BY id DESC LIMIT 40").all(),
-          env.DB.prepare("SELECT * FROM change_requests ORDER BY id DESC LIMIT 40").all()
-        ]);
-        const pMap = new Map((profiles || []).map((p) => [p.site_id, p]));
-        const rows = [];
-        for (const s of sites || []) {
-          rows.push({ site: s, stats: await siteStats(env.DB, s.id), profile: pMap.get(s.id) || null });
-        }
-        const ok = url.searchParams.get("ok");
-        const flash =
-          ok === "site"
-            ? "New client site added and beacon enabled."
-            : ok === "lead"
-            ? "Lead status updated."
-            : ok === "req"
-            ? "Change request updated."
-            : "";
-        return html(adminPage(rows, leads || [], requests || [], base, flash));
-      }
-
-      // POST /a/<token>/sites — Onboard new client site
-      if (rest === "sites" && method === "POST") {
-        const fd = await request.formData();
-        const id = String(fd.get("id") || "").trim().toLowerCase().replace(/[^a-z0-9-]/g, "").slice(0, 32);
-        const name = String(fd.get("name") || "").trim().slice(0, 100);
-        const domain = String(fd.get("domain") || "").trim().replace(/^https?:\/\//, "").replace(/\/.*$/, "").slice(0, 120);
-        const plan_tier = String(fd.get("plan_tier") || "Silver").trim();
-        const vertical = String(fd.get("vertical") || "trades").trim();
-        const country = String(fd.get("country") || "NZ").trim();
-        const limit = plan_tier === "Gold" ? 5 : plan_tier === "Bronze" ? 1 : 3;
-
-        if (id && name && domain) {
-          const origins = JSON.stringify([`https://${domain}`, `https://www.${domain}`]);
-          const today = nzDay();
-          await env.DB.batch([
-            env.DB.prepare(
-              "INSERT OR IGNORE INTO sites (id, name, domain, origins, hidden, created_at) VALUES (?, ?, ?, ?, 0, ?)"
-            ).bind(id, name, domain, origins, today),
-            env.DB.prepare(
-              "INSERT OR REPLACE INTO site_profiles (site_id, plan_tier, vertical, country, monthly_updates_limit, status, systemshire_stage, updated_at) VALUES (?, ?, ?, ?, ?, 'live', 'pillar_2', datetime('now'))"
-            ).bind(id, plan_tier, vertical, country, limit)
-          ]);
-        }
-        return redirect(`${base}?ok=site`);
-      }
-
-      // POST /a/<token>/leads/<id>
-      const leadMatch = rest.match(/^leads\/(\d+)$/);
-      if (leadMatch && method === "POST") {
-        const fd = await request.formData();
-        const status = String(fd.get("status") || "new").slice(0, 40);
-        await env.DB.prepare("UPDATE leads SET status = ?, updated_at = datetime('now') WHERE id = ?")
-          .bind(status, Number(leadMatch[1]))
-          .run();
-        return redirect(`${base}?ok=lead`);
-      }
-
-      // POST /a/<token>/requests/<id>
-      const reqMatch = rest.match(/^requests\/(\d+)$/);
-      if (reqMatch && method === "POST") {
-        const fd = await request.formData();
-        const status = String(fd.get("status") || "open").slice(0, 40);
-        const note = String(fd.get("admin_note") || "").trim().slice(0, 500);
-        await env.DB.prepare("UPDATE change_requests SET status = ?, admin_note = ?, updated_at = datetime('now') WHERE id = ?")
-          .bind(status, note, Number(reqMatch[1]))
-          .run();
-        return redirect(`${base}?ok=req`);
-      }
-
-      // Per-site admin routes: /a/<token>/<site_id>[/link|/requests|/upgrade|/profile]
-      const siteMatch = rest.match(/^([\w-]{1,40})(\/link|\/requests|\/upgrade|\/profile)?$/);
-      if (siteMatch) {
-        const site = await getSite(env.DB, siteMatch[1]);
-        if (!site) return html(landingPage("No such site."), 404);
-        const sub = siteMatch[2] || "";
-        const siteBase = `${base}/${site.id}`;
-
-        if (!sub && method === "GET") {
-          const ok = url.searchParams.get("ok");
-          const flash =
-            ok === "profile"
-              ? "Site profile saved."
-              : ok === "req"
-              ? "Change request logged."
-              : ok === "upgrade"
-              ? "SystemsHire upgrade signal logged."
-              : "";
-          const [stats, profile, requests, leads] = await Promise.all([
-            siteStats(env.DB, site.id),
-            getProfile(env.DB, site.id),
-            getSiteRequests(env.DB, site.id),
-            getSiteLeads(env.DB, site.id)
-          ]);
-          return html(sitePage(site, stats, { profile, requests, leads, postBase: siteBase, adminBase: base, flash }));
-        }
-
-        if (sub === "/link" && method === "POST") {
-          const token = newToken();
-          await env.DB.prepare("UPDATE sites SET token_hash = ? WHERE id = ?")
-            .bind(await sha256(token), site.id)
-            .run();
-          return html(linkPage(site, `${url.origin}/p/${token}`, base));
-        }
-
-        if (sub === "/profile" && method === "POST") {
-          const fd = await request.formData();
-          const plan_tier = String(fd.get("plan_tier") || "Silver").slice(0, 30);
-          const vertical = String(fd.get("vertical") || "general").slice(0, 30);
-          const country = String(fd.get("country") || "NZ").slice(0, 40);
-          const limit = Math.max(1, Math.min(50, Number(fd.get("monthly_updates_limit") || 3)));
-          const stage = String(fd.get("systemshire_stage") || "pillar_2").slice(0, 40);
-          await env.DB.prepare(
-            "INSERT INTO site_profiles (site_id, plan_tier, vertical, country, monthly_updates_limit, status, systemshire_stage, updated_at) VALUES (?, ?, ?, ?, ?, 'live', ?, datetime('now')) ON CONFLICT(site_id) DO UPDATE SET plan_tier=excluded.plan_tier, vertical=excluded.vertical, country=excluded.country, monthly_updates_limit=excluded.monthly_updates_limit, systemshire_stage=excluded.systemshire_stage, updated_at=datetime('now')"
-          )
-            .bind(site.id, plan_tier, vertical, country, limit, stage)
-            .run();
-          return redirect(`${siteBase}?ok=profile`);
-        }
-
-        if ((sub === "/requests" || sub === "/upgrade") && method === "POST") {
-          return handleClientPost(env.DB, site, sub, request, siteBase);
-        }
-      }
+      return handleAdminRoute(request, env, url, base, rest);
     }
 
     return html(landingPage("Not found."), 404);

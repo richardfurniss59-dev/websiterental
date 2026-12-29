@@ -381,12 +381,20 @@ export function adminPage(rows, leads, requests, base, flash = "") {
         .join("")
     : `<tr><td colspan="3" class="muted">No client change requests yet.</td></tr>`;
 
+  const logoutBtn =
+    base === "/admin"
+      ? `<form method="post" action="/admin/logout" style="margin:0"><button class="btn btn-ghost btn-xs" type="submit">Sign Out</button></form>`
+      : "";
+
   return shell(
     "Admin Command Centre · WebsiteRental by SystemsHire",
-    `${header("Admin Command Centre", `<a class="btn btn-ghost btn-xs" href="https://websiterental.co.nz/" target="_blank" rel="noopener">Live Site ↗</a><a class="btn btn-ghost btn-xs" href="https://systemshire.com/" target="_blank" rel="noopener">SystemsHire ↗</a>`)}
+    `${header(
+      "Admin Command Centre",
+      `<a class="btn btn-ghost btn-xs" href="https://websiterental.co.nz/" target="_blank" rel="noopener">Live Site ↗</a><a class="btn btn-ghost btn-xs" href="https://systemshire.com/" target="_blank" rel="noopener">SystemsHire ↗</a>${logoutBtn}`
+    )}
     ${flash ? `<div class="banner">${esc(flash)}</div>` : ""}
     <h1>Portfolio &amp; Funnel Command Centre</h1>
-    <p class="muted" style="margin:0 0 14px">Private operator dashboard. Keep this admin URL strictly confidential.</p>
+    <p class="muted" style="margin:0 0 14px">Private operator dashboard for WebsiteRental &amp; SystemsHire.</p>
 
     <div class="tiles">
       <div class="tile"><small>Rented Sites</small><b>${rows.length}</b><small class="muted">Tracked via D1 beacon</small></div>
@@ -438,6 +446,34 @@ export function adminPage(rows, leads, requests, base, flash = "") {
   );
 }
 
+export function adminLoginPage(error = "", emailPrefill = "richard@websiterental.co.nz") {
+  const errHtml = error
+    ? `<div style="background:rgba(252,165,165,.14);border:1px solid rgba(252,165,165,.4);color:#FECACA;padding:10px 14px;border-radius:10px;margin:0 0 14px;font-size:13.5px">${esc(error)}</div>`
+    : "";
+  return shell(
+    "Admin Sign In · WebsiteRental by SystemsHire",
+    `${header("Admin Sign In", `<a class="btn btn-ghost btn-xs" href="https://websiterental.co.nz/">← Back to Site</a>`)}
+    <div class="box" style="max-width:460px;margin:48px auto;padding:28px">
+      <span class="tag" style="margin-bottom:10px">Operator Access</span>
+      <h1 style="font-size:30px;margin-bottom:6px">Admin Command Centre</h1>
+      <p class="muted" style="margin:0 0 20px">Sign in with your operator email and Cloudflare admin passcode. Your browser stays signed in securely for 30 days.</p>
+      ${errHtml}
+      <form method="post" action="/admin/login" style="display:flex;flex-direction:column;gap:14px">
+        <div>
+          <label class="muted" for="admin-email" style="display:block;margin-bottom:5px">Operator Email</label>
+          <input id="admin-email" name="email" type="email" required autocomplete="username" value="${esc(emailPrefill)}">
+        </div>
+        <div>
+          <label class="muted" for="admin-passcode" style="display:block;margin-bottom:5px">Admin Passcode</label>
+          <input id="admin-passcode" name="passcode" type="password" required autocomplete="current-password" placeholder="Enter your admin passcode">
+        </div>
+        <button class="btn" type="submit" style="width:100%;padding:12px 18px">Sign In to Command Centre →</button>
+      </form>
+      <p class="note" style="margin-top:16px">Need to change your passcode? Update the <code>ADMIN_PASSCODE</code> secret in Cloudflare Dashboard → Workers &amp; Pages → <code>websiterental-portal</code> → Settings → Variables and Secrets.</p>
+    </div>`
+  );
+}
+
 export function linkPage(site, link, base) {
   return shell(
     "New Private Client Link · WebsiteRental",
@@ -452,7 +488,7 @@ export function linkPage(site, link, base) {
 export function landingPage(msg) {
   return shell(
     "WebsiteRental Client Portal · by SystemsHire",
-    `${header("Client Portal", `<a class="btn btn-ghost btn-xs" href="https://websiterental.co.nz/dashboard">Try Interactive Demo →</a>`)}
+    `${header("Client Portal", `<a class="btn btn-ghost btn-xs" href="https://websiterental.co.nz/dashboard">Try Interactive Demo →</a><a class="btn btn-ghost btn-xs" href="/admin">Admin Sign In</a>`)}
     <div class="box" style="max-width:620px;margin:40px auto">
       <span class="tag" style="margin-bottom:10px">Pillar 2 · Digital Intelligence</span>
       <h1>${esc(msg)}</h1>
