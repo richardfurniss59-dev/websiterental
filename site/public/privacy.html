@@ -13,6 +13,13 @@
 </head>
 <body>
 
+  <div class="parent-strip">
+    <div class="container parent-strip-inner">
+      <div><span class="quota-strip-text" data-quota-text>Five free previews each month.</span></div>
+      <a href="https://systemshire.com" target="_blank" rel="noopener">Discover SystemsHire tools ↗</a>
+    </div>
+  </div>
+
   <header class="site-header">
     <div class="container nav-bar">
       <a href="/" class="brand-lockup">
@@ -25,13 +32,14 @@
       <nav aria-label="Primary navigation">
         <ul class="nav-links">
           <li><a href="/industries">Industries</a></li>
+          <li><a href="/#platform">SystemsHire Tools</a></li>
           <li><a href="/dashboard">Live Dashboard</a></li>
           <li><a href="/plans">Plans &amp; Pricing</a></li>
           <li><a href="https://systemshire.com" target="_blank" rel="noopener" class="nav-parent">SystemsHire ↗</a></li>
         </ul>
       </nav>
       <div class="nav-actions">
-        <a href="/#preview" class="btn btn-brass btn-sm btn-desktop">Claim Free Preview →</a>
+        <a href="/#preview" class="btn btn-brass btn-sm btn-desktop" data-quota-cta="nav">Claim Free Preview →</a>
         <button id="nav-toggle" class="nav-toggle" type="button" aria-expanded="false" aria-label="Toggle menu">Menu</button>
       </div>
     </div>
@@ -55,12 +63,12 @@
 
         <h2 style="font-size:26px;margin-bottom:12px">2. Preview Enquiries &amp; Client Requests</h2>
         <p style="color:var(--ink-muted);margin-bottom:26px">
-          When you submit our Free Live Preview form or a Client Portal change request, we store your business name, contact details, industry vertical, and notes securely in Cloudflare D1 strictly for preparing your preview, managing your rented website, or discussing SystemsHire upgrades. We never sell or rent your details to third parties.
+          When you submit our Free Live Preview form or a Client Portal change request, we store your business name, contact details, industry vertical, current tools, and notes securely in Cloudflare D1 strictly for preparing your preview, managing your rented website, or keeping you updated if you ask to be first in line for SystemsHire tools. We never sell or rent your details to third parties.
         </p>
 
         <h2 style="font-size:26px;margin-bottom:12px">3. Access &amp; Deletion</h2>
         <p style="color:var(--ink-muted)">
-          You may request access to, correction of, or deletion of your enquiry or account details at any time by emailing <a href="mailto:richard@websiterental.co.nz" style="color:var(--forest);font-weight:700">richard@websiterental.co.nz</a>.
+          You may request access to, correction of, or deletion of your enquiry or account details at any time by emailing <a href="mailto:richard@systemshire.com" style="color:var(--forest);font-weight:700">richard@systemshire.com</a>.
         </p>
       </div>
     </section>
@@ -75,6 +83,7 @@
     </div>
   </footer>
 
+  <!--WR_QUOTA_SCRIPT-->
   <script src="/app.js"></script>
 </body>
 </html>

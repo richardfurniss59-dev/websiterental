@@ -14,7 +14,10 @@
   "send_email": [
     {
       "name": "EMAIL",
-      "destination_address": "richardfurniss59@gmail.com"
+      "allowed_destination_addresses": [
+        "richard@systemshire.com",
+        "richardfurniss59@gmail.com"
+      ]
     }
   ]
 }

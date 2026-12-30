@@ -14,11 +14,11 @@
 </head>
 <body>
 
-  <!-- Parent Brand Ecosystem Strip -->
+  <!-- Live Monthly Preview Quota & Parent Brand Strip -->
   <div class="parent-strip">
     <div class="container parent-strip-inner">
-      <div><strong>WebsiteRental</strong> is Pillar 1 &amp; 2 of <strong>SystemsHire</strong> — built for owner-led trades, workshops &amp; hire operators in NZ, AU, UK &amp; North America.</div>
-      <a href="https://systemshire.com" target="_blank" rel="noopener">Explore Parent Platform: systemshire.com ↗</a>
+      <div><span class="quota-strip-text" data-quota-text>Five free previews each month.</span></div>
+      <a href="https://systemshire.com" target="_blank" rel="noopener">Discover SystemsHire tools ↗</a>
     </div>
   </div>
 
@@ -36,7 +36,7 @@
       <nav aria-label="Primary navigation">
         <ul class="nav-links">
           <li><a href="/industries">Industries</a></li>
-          <li><a href="/#platform">SystemsHire Bridge</a></li>
+          <li><a href="/#platform">SystemsHire Tools</a></li>
           <li><a href="/dashboard">Live Dashboard</a></li>
           <li><a href="/plans">Plans &amp; Pricing</a></li>
           <li><a href="https://systemshire.com" target="_blank" rel="noopener" class="nav-parent">SystemsHire ↗</a></li>
@@ -44,7 +44,7 @@
       </nav>
 
       <div class="nav-actions">
-        <a href="#preview" class="btn btn-brass btn-sm btn-desktop">Claim Free Preview →</a>
+        <a href="#preview" class="btn btn-brass btn-sm btn-desktop" data-quota-cta="nav">Claim Free Preview →</a>
         <button id="nav-toggle" class="nav-toggle" type="button" aria-expanded="false" aria-label="Toggle menu">Menu</button>
       </div>
     </div>
@@ -55,13 +55,16 @@
     <section class="hero dark-section">
       <div class="container hero-grid">
         <div>
-          <span class="eyebrow">Pillar 1 of SystemsHire · International &amp; NZ</span>
+          <span class="eyebrow">Websites &amp; Client Dashboards · NZ &amp; International</span>
           <h1>See your trade or workshop website <span>live before you pay a cent.</span></h1>
           <p class="hero-sub">
-            We build high-converting websites exclusively for owner-led <strong>Field Trades</strong>, <strong>Workshops</strong>, and <strong>Equipment Hire</strong> operators. Review your private live preview first. If you love it, rent it from <strong>$59 NZD/mo + GST</strong> (~$35 USD) with zero build fee, edge hosting, monthly updates, and a live client dashboard — ready to scale straight into <strong>SystemsHire</strong>.
+            We build high-converting websites exclusively for owner-led <strong>Field Trades</strong>, <strong>Workshops</strong>, and <strong>Equipment Hire</strong> operators. Review your private live preview first. If you love it, rent it from <strong>$59 NZD/mo + GST</strong> (~$35 USD) with zero build fee, edge hosting, and a private client dashboard (with monthly updates included on Silver &amp; Gold).
           </p>
+          <div style="margin-bottom:20px">
+            <span class="quota-pill" data-quota-pill><span data-quota-text>Five free previews each month.</span></span>
+          </div>
           <div class="hero-cta-row">
-            <a href="#preview" class="btn btn-brass">Claim Your Free Live Preview →</a>
+            <a href="#preview" class="btn btn-brass" data-quota-cta="hero">Claim Your Free Live Preview →</a>
             <a href="/dashboard" class="btn btn-outline-dark">Explore Live Dashboard</a>
           </div>
           <div class="hero-proof-line">
@@ -71,9 +74,9 @@
           </div>
         </div>
 
-        <!-- Interactive 3-Vertical Live Preview Showcase -->
-        <div class="preview-stage" aria-label="Interactive industry website preview">
-          <div class="preview-tabs" role="tablist" aria-label="Choose industry preview">
+        <!-- Interactive 3-Vertical Live Preview Showcase (Sample Businesses) -->
+        <div class="preview-stage" aria-label="Interactive sample industry website preview">
+          <div class="preview-tabs" role="tablist" aria-label="Choose sample industry preview">
             <button type="button" class="preview-tab" role="tab" aria-selected="true" data-preview-tab="trades">Field Trades</button>
             <button type="button" class="preview-tab" role="tab" aria-selected="false" data-preview-tab="workshops">Workshops</button>
             <button type="button" class="preview-tab" role="tab" aria-selected="false" data-preview-tab="hire">Equipment Hire</button>
@@ -81,15 +84,18 @@
 
           <div class="browser-chrome">
             <div class="chrome-dots" aria-hidden="true"><span></span><span></span><span></span></div>
-            <div id="pv-url" class="chrome-url">https://apexelectrical-hvac.example</div>
-            <div id="pv-tag" class="chrome-tag">FIELD TRADES</div>
+            <div id="pv-url" class="chrome-url">https://apexelectrical-hvac.example (sample)</div>
+            <div id="pv-tag" class="chrome-tag">SAMPLE · FIELD TRADES</div>
           </div>
 
           <div class="preview-visual">
             <img id="pv-img" src="/assets/vertical-trades.jpg" alt="Master commercial electrician and HVAC specialist inspecting copper pipework and switchgear">
             <div class="preview-overlay">
               <div class="preview-site-nav">
-                <strong id="pv-brand">Apex Electrical &amp; HVAC</strong>
+                <span style="display:inline-flex;align-items:center;gap:8px;flex-wrap:wrap">
+                  <strong id="pv-brand">Apex Electrical &amp; HVAC</strong>
+                  <span class="sample-tag">Sample business</span>
+                </span>
                 <span id="pv-nav-right">Services · Commercial · 24/7 Callout</span>
               </div>
               <div class="preview-site-copy">
@@ -99,7 +105,7 @@
                   <span class="mini-cta">Request Same-Day Quote</span>
                   <span class="mini-pill">24/7 Fault Callout</span>
                   <span class="mini-pill">Licensed Technicians</span>
-                  <span class="mini-pill">Direct Job Tracking</span>
+                  <span class="mini-pill">Sample preview</span>
                 </div>
               </div>
             </div>
@@ -107,10 +113,10 @@
 
           <div class="preview-meta">
             <div>
-              <strong id="pv-bridge-title">Feeds into SystemsHire Pillar 3 → Workforce, Contractor DB &amp; Compliance</strong>
-              <span id="pv-bridge-sub">Start with a high-converting trade site. Add field scheduling &amp; compliance when your crew grows.</span>
+              <strong id="pv-bridge-title">Sample layout for Field Trades</strong>
+              <span id="pv-bridge-sub">We build a private live preview tailored to your actual business name, services, and service area.</span>
             </div>
-            <a id="pv-action-link" href="#preview" data-select-vertical="trades">Build mine →</a>
+            <a id="pv-action-link" href="#preview" data-select-vertical="trades" data-quota-cta="compact">Build mine →</a>
           </div>
         </div>
       </div>
@@ -132,8 +138,8 @@
           <span>Track visits, calls, SMS, emails, form leads &amp; site updates in one place.</span>
         </div>
         <div class="trust-item">
-          <strong>Direct SystemsHire Path</strong>
-          <span>Upgrade cleanly into Booking, Workshop, Workforce &amp; Management tools.</span>
+          <strong>Built by SystemsHire</strong>
+          <span>Websites &amp; dashboards today — discover the operational tools we're building next.</span>
         </div>
       </div>
     </section>
@@ -145,7 +151,7 @@
           <div>
             <span class="eyebrow">Deep Niche Focus</span>
             <h2>Built specifically for three operational industries.</h2>
-            <p class="lead">Generic brochure templates don't win commercial contracts or fill workshop bays. Every WebsiteRental build is structured around how your buyers actually enquire — and engineered to connect directly into SystemsHire.</p>
+            <p class="lead">Generic brochure templates don't win commercial contracts or fill workshop bays. Every WebsiteRental build is structured around how your buyers actually enquire.</p>
           </div>
           <a href="/industries" class="btn btn-outline-light">Explore All 3 Playbooks →</a>
         </div>
@@ -166,11 +172,11 @@
                 <li>Tracked enquiry counts in your private Client Dashboard</li>
               </ul>
               <div class="vertical-bridge">
-                <strong>SystemsHire Next Step:</strong>
-                Graduates into Workforce &amp; Time, Contractor Database, and Health &amp; Safety Compliance.
+                <strong>Tools we're building:</strong>
+                Explore our <a href="https://systemshire.com/modules/intelligence" target="_blank" rel="noopener" style="color:var(--forest);font-weight:700">Management Intelligence ↗</a> interactive demo <span class="demo-tag demo-tag-light">Try the demo</span>
               </div>
               <div class="vertical-cta">
-                <a href="#preview" class="btn btn-forest btn-sm" data-select-vertical="trades">Preview a Field Trades Site →</a>
+                <a href="#preview" class="btn btn-forest btn-sm" data-select-vertical="trades" data-quota-cta="vertical" data-vertical-label="Field Trades">Preview a Field Trades Site →</a>
               </div>
             </div>
           </article>
@@ -190,11 +196,11 @@
                 <li>Monthly updates included as your services and lead times shift</li>
               </ul>
               <div class="vertical-bridge">
-                <strong>SystemsHire Next Step:</strong>
-                Graduates directly into SystemsHire Workshop &amp; Jobs (bay scheduling, job cards &amp; margin visibility).
+                <strong>Tools we're building:</strong>
+                Explore our <a href="https://systemshire.com/modules/workshop" target="_blank" rel="noopener" style="color:var(--forest);font-weight:700">Workshop &amp; Jobs ↗</a> interactive demo <span class="demo-tag demo-tag-light">Try the demo</span>
               </div>
               <div class="vertical-cta">
-                <a href="#preview" class="btn btn-forest btn-sm" data-select-vertical="workshops">Preview a Workshop Site →</a>
+                <a href="#preview" class="btn btn-forest btn-sm" data-select-vertical="workshops" data-quota-cta="vertical" data-vertical-label="Workshop">Preview a Workshop Site →</a>
               </div>
             </div>
           </article>
@@ -205,35 +211,35 @@
               <span class="vertical-num">03 · EQUIPMENT HIRE</span>
               <div class="op-scene" aria-hidden="true">
                 <div class="op-scene-top">
-                  <span>FLEET CATALOGUE · LIVE QUOTE CAPTURE</span>
-                  <span>PILLAR 1 → 3</span>
+                  <span>FLEET CATALOGUE · SAMPLE LAYOUT</span>
+                  <span class="sample-tag">Sample data</span>
                 </div>
                 <div class="op-scene-grid">
-                  <div class="op-tile"><small>Excavators &amp; Earthmoving</small><strong>14 Units</strong></div>
-                  <div class="op-tile"><small>Access &amp; Scissor Lifts</small><strong>22 Units</strong></div>
-                  <div class="op-tile"><small>Quote Response SLA</small><strong>&lt; 2 hrs</strong></div>
-                  <div class="op-tile"><small>Trade Account Enquiries</small><strong>Tracked</strong></div>
+                  <div class="op-tile"><small>Excavators &amp; Earthmoving</small><strong>14 Units <span class="sample-tag" style="font-size:9px">Sample</span></strong></div>
+                  <div class="op-tile"><small>Access &amp; Scissor Lifts</small><strong>22 Units <span class="sample-tag" style="font-size:9px">Sample</span></strong></div>
+                  <div class="op-tile"><small>Quote Response Goal</small><strong>&lt; 2 hrs <span class="sample-tag" style="font-size:9px">Sample</span></strong></div>
+                  <div class="op-tile"><small>Trade Account Enquiries</small><strong>Tracked <span class="sample-tag" style="font-size:9px">Sample</span></strong></div>
                 </div>
                 <div class="op-scene-foot">
-                  <span>Ready to link with SystemsHire Booking &amp; Hire</span>
-                  <span style="color:#C99335;font-weight:700">Live Demo ↗</span>
+                  <span>Sample fleet showcase layout</span>
+                  <span style="color:#C99335;font-weight:700">Try the demo ↗</span>
                 </div>
               </div>
             </div>
             <div class="vertical-body">
               <h3>Equipment &amp; Asset Hire</h3>
-              <p>Plant hire, access equipment, scaffolding, trailer, and event hire operators who want fast fleet quote capture today and live hire calendars tomorrow.</p>
+              <p>Plant hire, access equipment, scaffolding, trailer, and event hire operators who want fast, clear fleet quote capture that converts mobile and commercial buyers.</p>
               <ul class="check-list">
                 <li>Clean fleet category showcases with day/week/project quote capture</li>
                 <li>Delivery zone &amp; commercial trade account onboarding blocks</li>
-                <li>Zero-friction path from website enquiry to operational dispatch</li>
+                <li>Top-performing equipment page counts in your Client Dashboard</li>
               </ul>
               <div class="vertical-bridge">
-                <strong>SystemsHire Next Step:</strong>
-                Graduates directly into SystemsHire Booking &amp; Hire (availability calendars, hire agreements &amp; inspections).
+                <strong>Tools we're building:</strong>
+                Explore our <a href="https://systemshire.com/modules/hire" target="_blank" rel="noopener" style="color:var(--forest);font-weight:700">Booking &amp; Hire ↗</a> interactive demo <span class="demo-tag demo-tag-light">Try the demo</span>
               </div>
               <div class="vertical-cta">
-                <a href="#preview" class="btn btn-forest btn-sm" data-select-vertical="hire">Preview an Equipment Hire Site →</a>
+                <a href="#preview" class="btn btn-forest btn-sm" data-select-vertical="hire" data-quota-cta="vertical" data-vertical-label="Equipment Hire">Preview an Equipment Hire Site →</a>
               </div>
             </div>
           </article>
@@ -241,15 +247,19 @@
       </div>
     </section>
 
-    <!-- The Parent-Child 5-Pillar Bridge into SystemsHire -->
+    <!-- SystemsHire Teaser & Interactive Tool Demos -->
     <section id="platform" class="section dark-section">
       <div class="container">
         <div class="section-head-stack">
-          <span class="eyebrow">Parent–Child Architecture · Own Your Business. Hire Your Systems.</span>
-          <h2>Start with a website that wins work. Unlock your operating system when you're ready.</h2>
+          <span class="eyebrow">SystemsHire · Tools in Development</span>
+          <h2>Your website brings the work in. What would help you run it?</h2>
           <p class="lead">
-            Most web agencies leave you with a static brochure disconnected from how you actually run jobs. WebsiteRental is <strong>Pillar 1 &amp; Pillar 2 of SystemsHire</strong> — designed as your low-cost entry point into a complete, repeatable business platform.
+            Bookings, jobs, timesheets, safety records. Discover the tools we're building for owner-led businesses, and try them for yourself.
           </p>
+          <div class="parent-callout-actions" style="margin-top:22px">
+            <a href="https://systemshire.com" target="_blank" rel="noopener" class="btn btn-brass">Discover the tools ↗</a>
+            <a href="#preview" class="text-link-dark" data-select-interest="systemshire_early_access">Be first in line →</a>
+          </div>
         </div>
 
         <div class="pillars-grid">
@@ -268,45 +278,78 @@
           </div>
 
           <div class="pillar-card">
-            <span class="pillar-badge">Pillar 03 · Upgrade</span>
+            <span class="pillar-badge">Pillar 03 · In Development</span>
             <h3>Operational Intelligence</h3>
-            <p>Run Booking &amp; Hire, Workshop &amp; Jobs, Workforce &amp; Time, and Compliance in one unified portal.</p>
-            <div class="pillar-owner">SystemsHire Platform</div>
+            <p>Explore the Booking &amp; Hire, Workshop &amp; Jobs, timesheets, and safety record tools we're building.</p>
+            <div class="pillar-owner">SystemsHire · Interactive Demos</div>
           </div>
 
           <div class="pillar-card">
-            <span class="pillar-badge">Pillar 04 · Upgrade</span>
+            <span class="pillar-badge">Pillar 04 · In Development</span>
             <h3>Management Intelligence</h3>
-            <p>See live job margins, utilisation, and operational bottlenecks across crews, bays, and fleet.</p>
-            <div class="pillar-owner">SystemsHire Platform</div>
+            <p>Try our interactive demo showing how owners can review job margins, utilisation, and bottlenecks.</p>
+            <div class="pillar-owner">SystemsHire · Interactive Demo</div>
           </div>
 
           <div class="pillar-card">
-            <span class="pillar-badge">Pillar 05 · Roadmap</span>
+            <span class="pillar-badge">Pillar 05 · Exploring</span>
             <h3>Predictive Intelligence</h3>
-            <p>Forecast seasonal demand, bay capacity, and maintenance windows before pressure hits.</p>
-            <div class="pillar-owner">SystemsHire Platform</div>
+            <p>Future forecasting concepts for seasonal demand, bay capacity, and maintenance windows.</p>
+            <div class="pillar-owner">SystemsHire · Roadmap</div>
           </div>
         </div>
 
-        <div class="parent-callout">
+        <!-- 3 Interactive Tool Demos with Exact URLs & Try the Demo Tags -->
+        <div class="tools-teaser-grid">
+          <a class="tool-teaser-card" href="https://systemshire.com/modules/hire" target="_blank" rel="noopener">
+            <div class="tool-teaser-top">
+              <h4>Booking &amp; Hire</h4>
+              <span class="demo-tag">Try the demo</span>
+            </div>
+            <p>Interactive concept for fleet availability calendars, hire bookings, agreements, and return checks.</p>
+            <span class="tool-teaser-link">Open Booking &amp; Hire demo ↗</span>
+          </a>
+
+          <a class="tool-teaser-card" href="https://systemshire.com/modules/workshop" target="_blank" rel="noopener">
+            <div class="tool-teaser-top">
+              <h4>Workshop &amp; Jobs</h4>
+              <span class="demo-tag">Try the demo</span>
+            </div>
+            <p>Interactive concept for bay scheduling, job cards, parts tracking, and technician sign-off.</p>
+            <span class="tool-teaser-link">Open Workshop &amp; Jobs demo ↗</span>
+          </a>
+
+          <a class="tool-teaser-card" href="https://systemshire.com/modules/intelligence" target="_blank" rel="noopener">
+            <div class="tool-teaser-top">
+              <h4>Management Intelligence</h4>
+              <span class="demo-tag">Try the demo</span>
+            </div>
+            <p>Interactive concept for plain-English visibility across margins, utilisation, and crew workload.</p>
+            <span class="tool-teaser-link">Open Management Intelligence demo ↗</span>
+          </a>
+        </div>
+
+        <div class="parent-callout" style="margin-top:22px">
           <div>
-            <h3>Already outgrowing spreadsheets, paper job cards, or scattered bookings?</h3>
-            <p>Try SystemsHire's 5 live browser-based operational demos right now — Booking &amp; Hire, Workshop &amp; Jobs, Contractor Database, Compliance, and Management Intelligence.</p>
+            <h3>Your website brings the work in. What would help you run it?</h3>
+            <p>Bookings, jobs, timesheets, safety records. Discover the tools we're building for owner-led businesses, and try them for yourself.</p>
           </div>
-          <a href="https://systemshire.com" target="_blank" rel="noopener" class="btn btn-brass">Explore SystemsHire Demos ↗</a>
+          <div class="parent-callout-actions">
+            <a href="https://systemshire.com" target="_blank" rel="noopener" class="btn btn-brass">Discover the tools ↗</a>
+            <a href="#preview" class="text-link-dark" data-select-interest="systemshire_early_access">Be first in line →</a>
+          </div>
         </div>
       </div>
     </section>
 
-    <!-- Live Interactive Dashboard Showcase Band -->
+    <!-- Live Interactive Dashboard Showcase Band (Sample Data Clearly Labelled) -->
     <section id="dashboard-preview" class="section section-alt">
       <div class="container">
         <div class="section-head">
           <div>
             <span class="eyebrow">Pillar 2 Included · Functional Client Dashboard</span>
             <h2>Plain-English numbers, live lead inbox, and one-click site updates.</h2>
-            <p class="lead">Every WebsiteRental client receives a private, cookie-free dashboard powered by Cloudflare Workers &amp; D1. Switch industries below to test the live experience.</p>
+            <p class="lead">Every WebsiteRental client receives a private, cookie-free dashboard powered by Cloudflare Workers &amp; D1. Switch sample businesses below to test the interface.</p>
           </div>
           <a href="/dashboard" class="btn btn-forest">Open Full Interactive Dashboard →</a>
         </div>
@@ -314,37 +357,61 @@
         <div class="dash-shell">
           <div class="dash-topbar">
             <div>
-              <strong id="dm-name" style="font-size:17px;display:block">Apex Electrical &amp; HVAC</strong>
-              <span id="dm-meta" style="font-size:12.5px;color:#9BB0A5;font-family:var(--font-mono)">apexelectrical-hvac.example · New Zealand / Australia · Silver · $109 NZD/mo</span>
+              <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
+                <strong id="dm-name" style="font-size:17px">Apex Electrical &amp; HVAC</strong>
+                <span class="sample-tag">Sample business</span>
+                <span class="sample-tag">Sample data</span>
+              </div>
+              <span id="dm-meta" style="font-size:12.5px;color:#9BB0A5;font-family:var(--font-mono)">apexelectrical-hvac.example (sample) · New Zealand / Australia · Silver · $109 NZD/mo</span>
             </div>
-            <div class="dash-switcher" role="group" aria-label="Switch demo industry workspace">
-              <button type="button" class="dash-pill" aria-pressed="true" data-demo-ws="trades">Field Trades</button>
-              <button type="button" class="dash-pill" aria-pressed="false" data-demo-ws="workshops">Workshop &amp; Marine</button>
-              <button type="button" class="dash-pill" aria-pressed="false" data-demo-ws="hire">Equipment Hire</button>
+            <div class="dash-switcher" role="group" aria-label="Switch sample industry workspace">
+              <button type="button" class="dash-pill" aria-pressed="true" data-demo-ws="trades">Field Trades (Sample)</button>
+              <button type="button" class="dash-pill" aria-pressed="false" data-demo-ws="workshops">Workshop &amp; Marine (Sample)</button>
+              <button type="button" class="dash-pill" aria-pressed="false" data-demo-ws="hire">Equipment Hire (Sample)</button>
             </div>
           </div>
 
           <div class="dash-body">
             <div class="kpi-grid">
               <div class="kpi-card">
-                <small>Visits This Week</small>
-                <div id="dm-visits" class="kpi-val">418</div>
-                <span id="dm-visits-delta" class="kpi-delta">+19% vs last week</span>
+                <div class="kpi-head-row">
+                  <small>Visits This Week</small>
+                  <span class="sample-tag">Sample data</span>
+                </div>
+                <div class="kpi-val-row">
+                  <div id="dm-visits" class="kpi-val">418</div>
+                </div>
+                <span id="dm-visits-delta" class="kpi-delta">+19% vs last week (sample)</span>
               </div>
               <div class="kpi-card">
-                <small>Calls &amp; Enquiries</small>
-                <div id="dm-enquiries" class="kpi-val">27</div>
-                <span id="dm-enquiries-delta" class="kpi-delta">+24% vs last week</span>
+                <div class="kpi-head-row">
+                  <small>Calls &amp; Enquiries</small>
+                  <span class="sample-tag">Sample data</span>
+                </div>
+                <div class="kpi-val-row">
+                  <div id="dm-enquiries" class="kpi-val">27</div>
+                </div>
+                <span id="dm-enquiries-delta" class="kpi-delta">+24% vs last week (sample)</span>
               </div>
               <div class="kpi-card">
-                <small>Enquiry Conversion</small>
-                <div id="dm-conv" class="kpi-val">6.5%</div>
-                <span id="dm-breakdown" class="kpi-delta" style="color:#B8C7BF;font-weight:500">14 calls · 6 texts · 3 emails · 4 forms</span>
+                <div class="kpi-head-row">
+                  <small>Enquiry Conversion</small>
+                  <span class="sample-tag">Sample data</span>
+                </div>
+                <div class="kpi-val-row">
+                  <div id="dm-conv" class="kpi-val">6.5%</div>
+                </div>
+                <span id="dm-breakdown" class="kpi-delta" style="color:#B8C7BF;font-weight:500">14 calls · 6 texts · 3 emails · 4 forms (sample)</span>
               </div>
               <div class="kpi-card">
-                <small>Monthly Updates Left</small>
-                <div id="dm-updates" class="kpi-val">2 / 3</div>
-                <span id="dm-updates-sub" class="kpi-delta" style="color:#DFC38D">1 used this month · 99.98% uptime</span>
+                <div class="kpi-head-row">
+                  <small>Monthly Updates Left</small>
+                  <span class="sample-tag">Sample data</span>
+                </div>
+                <div class="kpi-val-row">
+                  <div id="dm-updates" class="kpi-val">2 / 3</div>
+                </div>
+                <span id="dm-updates-sub" class="kpi-delta" style="color:#DFC38D">1 used this month · 99.98% uptime (sample)</span>
               </div>
             </div>
 
@@ -352,12 +419,12 @@
               <div class="dash-panel">
                 <h3>
                   <span>12-Week Visits &amp; Enquiries Trend</span>
-                  <span class="dash-badge">PRIVACY-FIRST · ZERO COOKIES</span>
+                  <span class="sample-tag">Sample data</span>
                 </h3>
                 <div id="dm-chart"></div>
-                <div style="display:flex;gap:18px;font-size:12.5px;color:#B8C7BF;margin-top:8px">
-                  <span><span style="color:#C99335">●</span> Website Visits</span>
-                  <span><span style="color:#6EE7B7">●</span> Calls, Texts, Emails &amp; Form Leads</span>
+                <div style="display:flex;gap:18px;flex-wrap:wrap;font-size:12.5px;color:#B8C7BF;margin-top:8px">
+                  <span><span style="color:#C99335">●</span> Website Visits (sample)</span>
+                  <span><span style="color:#6EE7B7">●</span> Calls, Texts, Emails &amp; Form Leads (sample)</span>
                 </div>
               </div>
 
@@ -365,18 +432,24 @@
                 <div>
                   <h3>
                     <span>Live Enquiry Inbox</span>
-                    <span class="dash-badge">CLICK STATUS TO TEST</span>
+                    <span class="sample-tag">Sample leads · Click status</span>
                   </h3>
                   <table class="dash-table">
-                    <thead><tr><th>Lead</th><th>Channel</th><th class="num">Status</th></tr></thead>
+                    <thead><tr><th>Lead (Sample)</th><th>Channel</th><th class="num">Status</th></tr></thead>
                     <tbody id="dm-leads"></tbody>
                   </table>
                 </div>
 
                 <div style="background:rgba(201,147,53,0.1);border:1px solid rgba(201,147,53,0.35);border-radius:12px;padding:14px 16px;margin-top:auto">
-                  <strong id="dm-upgrade-title" style="display:block;font-size:13.5px;color:#DFC38D;margin-bottom:4px">Ready for SystemsHire Pillar 3: Workforce &amp; Compliance</strong>
-                  <p id="dm-upgrade-copy" style="margin:0 0 10px;font-size:13px;color:#D4DFD9;line-height:1.45"></p>
-                  <a href="https://systemshire.com" target="_blank" rel="noopener" style="color:#C99335;font-size:13px;font-weight:700;text-decoration:none">See matching SystemsHire module ↗</a>
+                  <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:4px">
+                    <strong id="dm-tool-title" style="font-size:13.5px;color:#DFC38D">Your website brings the work in. What would help you run it?</strong>
+                    <span class="demo-tag">Try the demo</span>
+                  </div>
+                  <p id="dm-tool-copy" style="margin:0 0 10px;font-size:13px;color:#D4DFD9;line-height:1.45">Bookings, jobs, timesheets, safety records. Discover the tools we're building for owner-led businesses, and try them for yourself.</p>
+                  <div style="display:flex;gap:14px;flex-wrap:wrap;align-items:center">
+                    <a id="dm-tool-link" href="https://systemshire.com/modules/intelligence" target="_blank" rel="noopener" style="color:#C99335;font-size:13px;font-weight:700;text-decoration:none">Discover the tools ↗</a>
+                    <a href="#preview" data-select-interest="systemshire_early_access" style="color:#F5F2EB;font-size:12.5px;font-weight:600;text-decoration:underline">Be first in line →</a>
+                  </div>
                 </div>
               </div>
             </div>
@@ -385,13 +458,16 @@
       </div>
     </section>
 
-    <!-- Transparent Pricing with International Currency Guide -->
+    <!-- Simple, Clear Pricing with International Currency Guide -->
     <section id="pricing" class="section">
       <div class="container">
         <div class="section-head">
           <div>
-            <span class="eyebrow">Transparent Loss-Leader Pricing</span>
-            <h2>Zero upfront build fee. Rent your site with hosting, updates &amp; dashboard included.</h2>
+            <span class="eyebrow">Simple, clear pricing</span>
+            <h2>Zero upfront build fee. Rent your site with hosting, security &amp; dashboard included.</h2>
+            <div style="margin-top:14px">
+              <span class="quota-pill quota-pill-light" data-quota-pill><span data-quota-text>Five free previews each month.</span></span>
+            </div>
           </div>
           <a href="/plans" class="btn btn-outline-light">Full Terms &amp; Comparison →</a>
         </div>
@@ -423,13 +499,12 @@
             <p class="tier-desc">A sharp, high-trust single-page presence for owner-operators who want immediate credibility and tracked enquiries.</p>
             <ul class="check-list">
               <li>1-page industry-tuned website (preview in 5 working days)</li>
-              <li>1 managed content or photo update per month</li>
               <li>Global Cloudflare edge hosting, SSL &amp; security</li>
               <li>Tap-to-call, SMS &amp; server-side quote capture</li>
               <li>Private Client Dashboard (Pillar 2 telemetry)</li>
             </ul>
             <div class="tier-foot">
-              <a href="#preview" class="btn btn-outline-light" data-select-plan="bronze">Claim Free Bronze Preview</a>
+              <a href="#preview" class="btn btn-outline-light" data-select-plan="bronze" data-quota-cta="plan" data-plan-label="Bronze">Claim Free Bronze Preview</a>
             </div>
           </article>
 
@@ -450,10 +525,10 @@
               <li>3 managed updates per month via Client Portal queue</li>
               <li>Everything in Bronze + Google Business Profile setup</li>
               <li>Monthly plain-English traffic &amp; conversion summary</li>
-              <li>Direct Lead Inbox &amp; SystemsHire readiness tracking</li>
+              <li>Direct Lead Inbox &amp; enquiry channel tracking</li>
             </ul>
             <div class="tier-foot">
-              <a href="#preview" class="btn btn-brass" data-select-plan="silver">Claim Free Silver Preview →</a>
+              <a href="#preview" class="btn btn-brass" data-select-plan="silver" data-quota-cta="plan" data-plan-label="Silver">Claim Free Silver Preview →</a>
             </div>
           </article>
 
@@ -461,23 +536,23 @@
           <article class="price-card">
             <div class="tier-top">
               <div class="tier-name">Gold</div>
-              <span class="tier-tag">Scale Ready</span>
+              <span class="tier-tag">Full Presence</span>
             </div>
             <div class="tier-price">
               <span class="tier-amount" data-nzd-monthly="189">$189</span>
               <span class="tier-unit" data-nzd-unit>/ mo + GST</span>
             </div>
             <div class="tier-sub" data-nzd-six="189">NZD $1,134 + GST every 6 months · 24-mo term</div>
-            <p class="tier-desc">For established operators preparing to bridge their digital storefront into full operational systems on SystemsHire.</p>
+            <p class="tier-desc">For established operators wanting a larger fleet or service catalogue, custom quote intake, and priority monthly updates.</p>
             <ul class="check-list">
               <li>Up to 10 pages incl. fleet / capability catalogues (14-day preview)</li>
               <li>5 priority updates per month via Client Portal</li>
-              <li>Everything in Silver + custom quote/booking intake workflows</li>
-              <li>Quarterly operational &amp; SystemsHire roadmap review call</li>
-              <li>Priority onboarding into SystemsHire Pillar 3–5 modules</li>
+              <li>Everything in Silver + custom quote/booking intake forms</li>
+              <li>Quarterly website &amp; conversion review call</li>
+              <li>Early updates as new SystemsHire tools are built</li>
             </ul>
             <div class="tier-foot">
-              <a href="#preview" class="btn btn-forest" data-select-plan="gold">Claim Free Gold Preview</a>
+              <a href="#preview" class="btn btn-forest" data-select-plan="gold" data-quota-cta="plan" data-plan-label="Gold">Claim Free Gold Preview</a>
             </div>
           </article>
         </div>
@@ -512,8 +587,8 @@
           </div>
           <div class="step-card">
             <div class="step-index">STEP 03</div>
-            <h3>Go live &amp; scale into SystemsHire</h3>
-            <p>Approve your preview, connect your domain, and unlock your Client Dashboard. As enquiries grow, plug straight into SystemsHire for bookings, jobs, and compliance.</p>
+            <h3>Go live with your Client Dashboard</h3>
+            <p>Approve your preview, connect your domain, and open your private Client Dashboard to track visits, calls, texts, emails, and form leads every week.</p>
           </div>
         </div>
       </div>
@@ -530,19 +605,19 @@
         <div class="faq-list">
           <details class="faq-item">
             <summary>Is the live website preview genuinely free with no obligation?</summary>
-            <p>Yes. We design and host a private working preview for your business first. You inspect it on desktop and mobile before signing anything or paying a cent. If it is not right for you, you walk away with zero cost.</p>
+            <p>Yes. We offer five free live previews each month (resetting on the 1st of each month, New Zealand time). You inspect your private preview on desktop and mobile before signing anything or paying a cent. If it is not right for you, you walk away with zero cost.</p>
           </details>
           <details class="faq-item">
             <summary>Do you work with businesses outside New Zealand?</summary>
             <p>Yes. WebsiteRental and SystemsHire serve owner-led trades, workshops, and hire businesses across New Zealand, Australia, the United Kingdom, and North America. Sites run on Cloudflare's global edge network for fast local speed everywhere, and overseas clients are zero-rated for NZ GST.</p>
           </details>
           <details class="faq-item">
-            <summary>How does WebsiteRental connect with SystemsHire?</summary>
-            <p>WebsiteRental is Pillar 1 (Website) and Pillar 2 (Digital Intelligence Dashboard) of the SystemsHire platform. When you are ready to stop managing bookings, workshop bays, contractor compliance, or fleet availability in spreadsheets, your WebsiteRental site upgrades seamlessly into SystemsHire Pillars 3–5.</p>
+            <summary>What is SystemsHire and can I try the tools?</summary>
+            <p>WebsiteRental is built by SystemsHire for websites and plain-English enquiry dashboards. Alongside it, we're building operational tools for bookings, jobs, timesheets, and safety records — you can try the interactive demos now or use the form below to be first in line.</p>
           </details>
           <details class="faq-item">
             <summary>Why is there a 24-month minimum term?</summary>
-            <p>Because we absorb 100% of the upfront design, engineering, and setup cost so you pay $0 to launch. The 24-month rental term (invoiced six-monthly from go-live) covers the build, global hosting, security, monthly updates, and your live dashboard.</p>
+            <p>Because we absorb 100% of the upfront design, engineering, and setup cost so you pay $0 to launch. The 24-month rental term (invoiced six-monthly from go-live) covers the build, global hosting, security, your live dashboard, and included monthly updates on Silver &amp; Gold.</p>
           </details>
           <details class="faq-item">
             <summary>Who owns our domain name, logo, and content?</summary>
@@ -550,7 +625,7 @@
           </details>
           <details class="faq-item">
             <summary>What can I actually do inside the Client Dashboard?</summary>
-            <p>You get a private, login-friction-free link showing weekly visits, calls, texts, emails, and form submissions over 12 weeks, your top pages and referrers, a live Lead Inbox, a Change Request queue for submitting monthly site updates, and SystemsHire readiness insights.</p>
+            <p>You get a private, login-friction-free link showing weekly visits, calls, texts, emails, and form submissions over 12 weeks, your top pages and referrers, a live Lead Inbox, and a Change Request queue for submitting site updates.</p>
           </details>
         </div>
       </div>
@@ -560,9 +635,12 @@
     <section id="preview" class="section dark-section">
       <div class="container enquiry-layout">
         <div>
-          <span class="eyebrow">Claim Your Free Private Preview</span>
-          <h2>See your business looking unmistakably confident online.</h2>
-          <p class="lead">
+          <span class="eyebrow" data-quota-eyebrow>Free Private Website Preview</span>
+          <h2 data-quota-form-heading>See your business looking unmistakably confident online.</h2>
+          <div style="margin:16px 0 18px">
+            <span class="quota-pill" data-quota-pill><span data-quota-text>Five free previews each month.</span></span>
+          </div>
+          <p class="lead" data-quota-form-lead>
             Submit your details below. Your request goes straight into our build desk (no clunky email app popups) with an instant reference number.
           </p>
 
@@ -574,7 +652,7 @@
 
           <div class="contact-meta-card">
             <div><strong>Direct Contact (NZ &amp; International):</strong></div>
-            <div>Email: <a href="mailto:richard@websiterental.co.nz">richard@websiterental.co.nz</a></div>
+            <div>Email: <a href="mailto:richard@systemshire.com">richard@systemshire.com</a></div>
             <div>Phone / SMS: <a href="tel:+64220200202">+64 22 020 0202</a></div>
             <div>Parent Platform: <a href="https://systemshire.com" target="_blank" rel="noopener">systemshire.com ↗</a></div>
           </div>
@@ -592,12 +670,12 @@
             <div class="form-grid">
               <div class="field">
                 <label for="enquiry-business">Business name *</label>
-                <input id="enquiry-business" name="business_name" type="text" required placeholder="e.g. Apex Electrical &amp; HVAC">
+                <input id="enquiry-business" name="business_name" type="text" required placeholder="Your business name">
               </div>
 
               <div class="field">
                 <label for="enquiry-name">Your name</label>
-                <input id="enquiry-name" name="contact_name" type="text" placeholder="e.g. Sam Taylor">
+                <input id="enquiry-name" name="contact_name" type="text" placeholder="Your name">
               </div>
 
               <div class="field">
@@ -645,9 +723,9 @@
               <div class="field">
                 <label for="enquiry-interest">Primary goal</label>
                 <select id="enquiry-interest" name="interest">
-                  <option value="website_preview">Free Live Website Preview</option>
-                  <option value="website_plus_systemshire">Website + SystemsHire Operations Roadmap</option>
-                  <option value="systemshire_upgrade">SystemsHire Booking / Workshop / Workforce Module</option>
+                  <option value="website_preview" data-quota-interest-preview>Free Live Website Preview</option>
+                  <option value="systemshire_early_access">SystemsHire — Be first in line</option>
+                  <option value="website_plus_systemshire">Free Website Preview + SystemsHire early access</option>
                   <option value="dashboard_demo">Walkthrough of Client Dashboard</option>
                 </select>
               </div>
@@ -658,12 +736,17 @@
               </div>
 
               <div class="field full">
-                <label for="enquiry-notes">What services or areas should your preview highlight? (optional)</label>
-                <textarea id="enquiry-notes" name="notes" rows="3" placeholder="e.g. Commercial switchboards &amp; HVAC across Brisbane North, want stronger quote capture and eventually job tracking."></textarea>
+                <label for="enquiry-current-tools">What do you use now for bookings, jobs and timesheets? (optional)</label>
+                <input id="enquiry-current-tools" name="current_tools" type="text" placeholder="e.g. Spreadsheets, paper job cards, Xero, Tradify, ServiceM8, or nothing formal yet">
               </div>
 
               <div class="field full">
-                <button type="submit" class="btn btn-brass" style="width:100%">Claim My Free Live Preview →</button>
+                <label for="enquiry-notes">What services or areas should your preview highlight? (optional)</label>
+                <textarea id="enquiry-notes" name="notes" rows="3" placeholder="Tell us your core services, service area, and what enquiries matter most."></textarea>
+              </div>
+
+              <div class="field full">
+                <button type="submit" class="btn btn-brass" style="width:100%" data-quota-submit>Claim My Free Live Preview →</button>
                 <p style="margin:8px 0 0;font-size:12.5px;color:var(--ink-muted);text-align:center">
                   Zero payment required. No obligation. Your details stay private with WebsiteRental &amp; SystemsHire.
                 </p>
@@ -690,7 +773,7 @@
             </span>
           </a>
           <p style="margin:0;font-size:14.2px;max-width:36ch">
-            Pillar 1 &amp; 2 of SystemsHire. High-converting rented websites and privacy-first enquiry dashboards for owner-led trades, workshops, and equipment hire operators worldwide.
+            High-converting rented websites and privacy-first enquiry dashboards for owner-led trades, workshops, and equipment hire operators worldwide.
           </p>
         </div>
 
@@ -705,19 +788,19 @@
         </div>
 
         <div class="footer-col">
-          <h4>Parent Brand · SystemsHire</h4>
+          <h4>SystemsHire · Tools in Development</h4>
           <ul>
-            <li><a href="https://systemshire.com" target="_blank" rel="noopener">SystemsHire Platform ↗</a></li>
-            <li><a href="https://systemshire.com" target="_blank" rel="noopener">Booking &amp; Hire Demo ↗</a></li>
-            <li><a href="https://systemshire.com" target="_blank" rel="noopener">Workshop &amp; Jobs Demo ↗</a></li>
-            <li><a href="https://systemshire.com" target="_blank" rel="noopener">Management Intelligence ↗</a></li>
+            <li><a href="https://systemshire.com" target="_blank" rel="noopener">Discover the tools ↗</a></li>
+            <li><a href="https://systemshire.com/modules/hire" target="_blank" rel="noopener">Booking &amp; Hire ↗</a> <span class="demo-tag" style="font-size:9.5px;padding:1px 6px">Try the demo</span></li>
+            <li><a href="https://systemshire.com/modules/workshop" target="_blank" rel="noopener">Workshop &amp; Jobs ↗</a> <span class="demo-tag" style="font-size:9.5px;padding:1px 6px">Try the demo</span></li>
+            <li><a href="https://systemshire.com/modules/intelligence" target="_blank" rel="noopener">Management Intelligence ↗</a> <span class="demo-tag" style="font-size:9.5px;padding:1px 6px">Try the demo</span></li>
           </ul>
         </div>
 
         <div class="footer-col">
           <h4>Direct &amp; Legal</h4>
           <ul>
-            <li><a href="mailto:richard@websiterental.co.nz">richard@websiterental.co.nz</a></li>
+            <li><a href="mailto:richard@systemshire.com">richard@systemshire.com</a></li>
             <li><a href="tel:+64220200202">+64 22 020 0202</a></li>
             <li><a href="https://portal.websiterental.co.nz" target="_blank" rel="noopener">Client Portal Login ↗</a></li>
             <li><a href="/privacy">Privacy Policy</a></li>
@@ -732,6 +815,7 @@
     </div>
   </footer>
 
+  <!--WR_QUOTA_SCRIPT-->
   <script src="/app.js"></script>
 </body>
 </html>

@@ -7,22 +7,22 @@ const esc = (v) =>
 const n0 = (n) => Number(n || 0).toLocaleString("en-NZ");
 const fmt = (iso, o) => new Date(iso + "T00:00:00Z").toLocaleDateString("en-NZ", { timeZone: "UTC", ...o });
 
-const VERTICAL_UPGRADE = {
+const VERTICAL_DEMO = {
   trades: {
-    module: "Workforce, Contractor DB & Compliance",
-    copy: "Turn steady trade enquiries into scheduled field jobs, contractor records, and H&S compliance inside SystemsHire."
+    module: "Management Intelligence",
+    demoUrl: "https://systemshire.com/modules/intelligence"
   },
   workshops: {
-    module: "Workshop & Jobs Module",
-    copy: "Graduate from phone & email quotes into live bay scheduling, job cards, parts tracking, and margin visibility."
+    module: "Workshop & Jobs",
+    demoUrl: "https://systemshire.com/modules/workshop"
   },
   hire: {
-    module: "Booking & Hire Module",
-    copy: "Connect your fleet website enquiries directly into live equipment availability calendars, hire agreements, and return inspections."
+    module: "Booking & Hire",
+    demoUrl: "https://systemshire.com/modules/hire"
   },
   general: {
-    module: "SystemsHire Operational & Management Intelligence",
-    copy: "Turn repeatable quoting, scheduling, and client delivery into a calm operating portal built around your business."
+    module: "Management Intelligence",
+    demoUrl: "https://systemshire.com/modules/intelligence"
   }
 };
 
@@ -186,7 +186,7 @@ export function sitePage(site, s, { profile, requests = [], leads = [], postBase
   const monthPrefix = s.today.slice(0, 7);
   const usedThisMonth = requests.filter((r) => String(r.created_at || "").startsWith(monthPrefix) && r.status !== "cancelled").length;
   const remaining = Math.max(0, limit - usedThisMonth);
-  const upgrade = VERTICAL_UPGRADE[vertical] || VERTICAL_UPGRADE.general;
+  const demoTool = VERTICAL_DEMO[vertical] || VERTICAL_DEMO.general;
 
   const rightNav = [
     adminBase ? `<a class="btn btn-ghost btn-xs" href="${esc(adminBase)}">← Admin Command Centre</a>` : "",
@@ -217,7 +217,9 @@ export function sitePage(site, s, { profile, requests = [], leads = [], postBase
             (ld) => `<tr>
             <td>
               <strong>${esc(ld.business_name)}</strong> <span class="muted">(${esc(ld.ref_code)})</span>
+              ${ld.slot_status && ld.slot_status !== "none" ? ` <span class="tag tag-info">${esc(ld.slot_status)}${ld.quota_month ? ` · ${esc(ld.quota_month)}` : ""}</span>` : ""}
               <br><span class="muted">${esc(ld.contact_name || "")}${ld.email ? ` · ${esc(ld.email)}` : ""}${ld.phone ? ` · ${esc(ld.phone)}` : ""}</span>
+              ${ld.current_tools ? `<br><span style="font-size:12.5px;color:#F3CA7A">Uses now: ${esc(ld.current_tools)}</span>` : ""}
               ${ld.notes ? `<br><span style="font-size:12.5px;color:#D5E0DA">${esc(ld.notes)}</span>` : ""}
               ${leadActionButtons(ld)}
             </td>
@@ -248,7 +250,7 @@ export function sitePage(site, s, { profile, requests = [], leads = [], postBase
               .map((v) => `<option value="${v}"${vertical === v ? " selected" : ""}>${v}</option>`)
               .join("")}</select></div>
             <div><label class="muted">Country</label><input name="country" value="${esc(profile?.country || "NZ")}"></div>
-            <div><label class="muted">Monthly Updates</label><input name="monthly_updates_limit" type="number" min="1" max="50" value="${limit}"></div>
+            <div><label class="muted">Monthly Updates</label><input name="monthly_updates_limit" type="number" min="0" max="50" value="${limit}"></div>
             <div><label class="muted">SystemsHire Stage</label><select name="systemshire_stage">${["pillar_1", "pillar_2", "ready_for_pillar_3", "active_systemshire"]
               .map((v) => `<option value="${v}"${(profile?.systemshire_stage || "pillar_2") === v ? " selected" : ""}>${v.replace(/_/g, " ")}</option>`)
               .join("")}</select></div>
@@ -320,23 +322,21 @@ export function sitePage(site, s, { profile, requests = [], leads = [], postBase
 
     <div class="upgrade-card">
       <div style="max-width:650px">
-        <span class="tag" style="margin-bottom:6px">SystemsHire Pillar 3–5 Upgrade</span>
-        <h2 style="margin:4px 0 6px">${esc(upgrade.module)}</h2>
-        <p class="muted" style="margin:0;color:#DCE7E1">${esc(upgrade.copy)}</p>
+        <span class="tag" style="margin-bottom:6px">Try the demo · ${esc(demoTool.module)}</span>
+        <h2 style="margin:4px 0 6px">Your website brings the work in. What would help you run it?</h2>
+        <p class="muted" style="margin:0;color:#DCE7E1">Bookings, jobs, timesheets, safety records. Discover the tools we're building for owner-led businesses, and try them for yourself.</p>
       </div>
       <div style="display:flex;gap:10px;flex-wrap:wrap">
-        <form method="post" action="${esc(postBase)}/upgrade">
-          <button class="btn" type="submit">Request SystemsHire Migration</button>
-        </form>
-        <a class="btn btn-ghost" href="https://systemshire.com" target="_blank" rel="noopener">Try Live Demos ↗</a>
+        <a class="btn" href="${esc(demoTool.demoUrl)}" target="_blank" rel="noopener">Discover the tools ↗</a>
+        <a class="btn btn-ghost" href="https://websiterental.co.nz/?interest=systemshire_early_access#preview">Be first in line →</a>
       </div>
     </div>
 
-    <p class="note">How we count: each page opened counts as one visit; Call, Text, Email and Form events are recorded anonymously with zero cookies, IP addresses, or personal tracking. Questions? <a href="mailto:richard@websiterental.co.nz">richard@websiterental.co.nz</a></p>`
+    <p class="note">How we count: each page opened counts as one visit; Call, Text, Email and Form events are recorded anonymously with zero cookies, IP addresses, or personal tracking. Questions? <a href="mailto:richard@systemshire.com">richard@systemshire.com</a></p>`
   );
 }
 
-export function adminPage(rows, leads, requests, base, flash = "") {
+export function adminPage(rows, leads, requests, base, flash = "", monthSlots = { monthKey: "", limit: 5, slots: [] }) {
   const totalVisits = rows.reduce((a, r) => a + r.stats.sum.thisWeek.visits, 0);
   const totalEnq = rows.reduce(
     (a, r) => a + r.stats.sum.thisWeek.call + r.stats.sum.thisWeek.sms + r.stats.sum.thisWeek.email + r.stats.sum.thisWeek.form,
@@ -344,9 +344,34 @@ export function adminPage(rows, leads, requests, base, flash = "") {
   );
   const openReqs = requests.filter((r) => r.status === "open" || r.status === "in_progress").length;
   const newLeads = leads.filter((l) => l.status === "new" || l.status === "preview_building").length;
-  const sysQualified =
-    leads.filter((l) => l.status === "systemshire_qualified" || l.interest.includes("systemshire")).length +
-    rows.filter((r) => r.profile?.systemshire_stage === "ready_for_pillar_3").length;
+  const activeSlots = monthSlots?.slots || [];
+  const slotLimit = Number(monthSlots?.limit || 5);
+  const slotsLeft = Math.max(0, slotLimit - activeSlots.length);
+
+  const slotRows = activeSlots.length
+    ? activeSlots
+        .map(
+          (sl) => `<tr>
+          <td><span class="tag">#${esc(sl.slot_number)} of ${slotLimit}</span></td>
+          <td>
+            <strong>${esc(sl.business_name)}</strong> <span class="muted">${esc(sl.ref_code)}</span>
+            <br><span class="muted">${esc(sl.contact_name || "")}${sl.email ? ` · ${esc(sl.email)}` : ""}${sl.phone ? ` · ${esc(sl.phone)}` : ""}</span>
+          </td>
+          <td>${esc(sl.vertical)}<br><span class="muted">${esc(sl.country)}</span></td>
+          <td class="n">
+            <form method="post" action="${esc(base)}/leads/${sl.lead_id}/release" style="display:flex;gap:6px;justify-content:flex-end;align-items:center;flex-wrap:wrap" onsubmit="return confirm('Release preview place #${esc(sl.slot_number)} (${esc(sl.business_name)}) so another business can take it?')">
+              <select name="reason" style="width:auto;padding:5px 8px;font-size:12px">
+                <option value="released">Release place</option>
+                <option value="test">Mark test &amp; release</option>
+                <option value="spam">Mark spam &amp; release</option>
+              </select>
+              <button class="btn btn-xs" type="submit">Release</button>
+            </form>
+          </td>
+        </tr>`
+        )
+        .join("")
+    : `<tr><td colspan="4" class="muted">No preview places taken yet in ${esc(monthSlots?.monthKey || "this month")} (${slotLimit} of ${slotLimit} open).</td></tr>`;
 
   const siteRows = rows
     .map(({ site, stats, profile }) => {
@@ -378,19 +403,29 @@ export function adminPage(rows, leads, requests, base, flash = "") {
           (ld) => `<tr>
           <td>
             <strong>${esc(ld.business_name)}</strong> <span class="muted">${esc(ld.ref_code)}</span>
+            ${ld.slot_status && ld.slot_status !== "none" ? ` <span class="tag ${ld.slot_status === "claimed" ? "tag-ok" : ld.slot_status === "waitlist" ? "tag-info" : "tag-muted"}">${esc(ld.slot_status)}${ld.quota_month ? ` · ${esc(ld.quota_month)}` : ""}</span>` : ""}
             <br><span class="muted">${esc(ld.contact_name || "")}${ld.email ? ` · ${esc(ld.email)}` : ""}${ld.phone ? ` · ${esc(ld.phone)}` : ""}</span>
+            ${ld.current_tools ? `<br><span style="font-size:12.5px;color:#F3CA7A">Uses now: ${esc(ld.current_tools)}</span>` : ""}
             ${ld.notes ? `<br><span style="font-size:12.5px;color:#D5E0DA">${esc(ld.notes)}</span>` : ""}
             ${leadActionButtons(ld)}
           </td>
           <td>${esc(ld.vertical)}<br><span class="muted">${esc(ld.country)} (${esc(ld.currency)})</span></td>
           <td>${esc(ld.plan)}<br><span class="muted">${esc(ld.interest.replace(/_/g, " "))}</span></td>
           <td>
-            <form method="post" action="${esc(base)}/leads/${ld.id}" style="display:flex;gap:6px;align-items:center">
+            <form method="post" action="${esc(base)}/leads/${ld.id}" style="display:flex;gap:6px;align-items:center;margin-bottom:6px">
               <select name="status" style="width:auto;padding:5px 8px;font-size:12.5px">${["new", "preview_building", "preview_sent", "active_client", "systemshire_qualified", "archived"]
                 .map((st) => `<option value="${st}"${ld.status === st ? " selected" : ""}>${st.replace(/_/g, " ")}</option>`)
                 .join("")}</select>
               <button class="btn btn-xs" type="submit">Save</button>
             </form>
+            ${
+              ld.slot_status === "claimed"
+                ? `<form method="post" action="${esc(base)}/leads/${ld.id}/release" style="display:flex;gap:6px;align-items:center" onsubmit="return confirm('Release this monthly preview place?')">
+                    <input type="hidden" name="reason" value="released">
+                    <button class="btn btn-ghost btn-xs" type="submit">Release Place</button>
+                  </form>`
+                : ""
+            }
           </td>
         </tr>`
         )
@@ -435,8 +470,17 @@ export function adminPage(rows, leads, requests, base, flash = "") {
     <div class="tiles">
       <div class="tile"><small>Rented Sites</small><b>${rows.length}</b><small class="muted">Tracked via D1 beacon</small></div>
       <div class="tile"><small>Portfolio Visits (Week)</small><b>${n0(totalVisits)}</b><small class="muted">${n0(totalEnq)} total enquiries this week</small></div>
-      <div class="tile"><small>Open Preview Leads</small><b>${newLeads}</b><small class="muted">${leads.length} total captured</small></div>
-      <div class="tile"><small>Open Change Requests</small><b>${openReqs}</b><small class="muted">${sysQualified} SystemsHire opportunities</small></div>
+      <div class="tile"><small>Free Previews (${esc(monthSlots?.monthKey || "NZ")})</small><b>${slotsLeft} / ${slotLimit} left</b><small class="muted">${activeSlots.length} taken this month</small></div>
+      <div class="tile"><small>Open Preview Leads</small><b>${newLeads}</b><small class="muted">${openReqs} open change requests</small></div>
+    </div>
+
+    <div class="box" style="overflow-x:auto;margin-bottom:16px">
+      <h2>Monthly Free Preview Places (${esc(monthSlots?.monthKey || "NZ time")}) <span class="tag ${slotsLeft > 0 ? "tag-ok" : ""}">${slotsLeft} of ${slotLimit} left</span></h2>
+      <p class="muted" style="margin:-6px 0 12px">Resets automatically on the 1st of each month (New Zealand time). Release any place below if a request is spam, a test, or not proceeding.</p>
+      <table>
+        <thead><tr><th>Place</th><th>Business &amp; Contact</th><th>Vertical</th><th class="n">Release Place</th></tr></thead>
+        <tbody>${slotRows}</tbody>
+      </table>
     </div>
 
     <div class="box" style="overflow-x:auto;margin-bottom:16px">
@@ -451,9 +495,9 @@ export function adminPage(rows, leads, requests, base, flash = "") {
       <summary>+ Onboard New Client Site to Portal</summary>
       <form method="post" action="${esc(base)}/sites" style="margin-top:14px">
         <div class="form-row">
-          <div><label class="muted">Short Site ID *</label><input name="id" required placeholder="e.g. apex-electrical" pattern="[a-z0-9-]{2,32}"></div>
-          <div><label class="muted">Business Name *</label><input name="name" required placeholder="e.g. Apex Electrical Ltd"></div>
-          <div><label class="muted">Domain *</label><input name="domain" required placeholder="e.g. apexelectrical.co.nz"></div>
+          <div><label class="muted">Short Site ID *</label><input name="id" required placeholder="e.g. smith-electrical" pattern="[a-z0-9-]{2,32}"></div>
+          <div><label class="muted">Business Name *</label><input name="name" required placeholder="e.g. Smith Electrical Ltd"></div>
+          <div><label class="muted">Domain *</label><input name="domain" required placeholder="e.g. smithelectrical.co.nz"></div>
         </div>
         <div class="form-row">
           <div><label class="muted">Plan Tier</label><select name="plan_tier"><option>Bronze</option><option selected>Silver</option><option>Gold</option></select></div>
@@ -473,7 +517,7 @@ export function adminPage(rows, leads, requests, base, flash = "") {
     </div>
 
     <div class="box" style="overflow-x:auto">
-      <h2>Client Change Requests &amp; SystemsHire Upgrade Signals <span class="tag">${openReqs} active</span></h2>
+      <h2>Client Change Requests <span class="tag">${openReqs} active</span></h2>
       <table>
         <thead><tr><th>Site</th><th>Request</th><th>Status &amp; Client Note</th></tr></thead>
         <tbody>${reqRows}</tbody>
@@ -482,7 +526,7 @@ export function adminPage(rows, leads, requests, base, flash = "") {
   );
 }
 
-export function adminLoginPage(error = "", emailPrefill = "richard@websiterental.co.nz") {
+export function adminLoginPage(error = "", emailPrefill = "richard@systemshire.com") {
   const errHtml = error
     ? `<div style="background:rgba(252,165,165,.14);border:1px solid rgba(252,165,165,.4);color:#FECACA;padding:10px 14px;border-radius:10px;margin:0 0 14px;font-size:13.5px">${esc(error)}</div>`
     : "";

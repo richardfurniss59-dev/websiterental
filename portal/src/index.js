@@ -10,33 +10,35 @@ import { BEACON } from "./beacon.js";
 import { adminPage, adminLoginPage, sitePage, linkPage, landingPage } from "./pages.js";
 
 const ALERT_FROM = "alerts@websiterental.co.nz";
-const ALERT_TO = "richardfurniss59@gmail.com";
+const ALERT_RECIPIENTS = ["richard@systemshire.com", "richardfurniss59@gmail.com"];
 const KINDS = new Set(["view", "call", "sms", "email", "form"]);
 const BOT = /bot|crawl|spider|slurp|preview|monitor|headless|lighthouse|pingdom|uptime|curl|wget|python|node-fetch/i;
 const DAY = 86_400_000;
 const SESSION_COOKIE = "wr_admin_session";
 const SESSION_TTL_SEC = 60 * 60 * 24 * 30; // 30 days
-const DEFAULT_ADMIN_EMAILS = new Set(["richard@websiterental.co.nz", "richardfurniss59@gmail.com"]);
+const DEFAULT_ADMIN_EMAILS = new Set(["richard@systemshire.com", "richard@websiterental.co.nz", "richardfurniss59@gmail.com"]);
 
 async function sendPortalAlert(env, { subject, text }) {
   if (!env.EMAIL) return;
-  try {
-    const cleanSub = String(subject || "").replace(/[\r\n]+/g, " ").trim();
-    const raw = [
-      `From: WebsiteRental Portal <${ALERT_FROM}>`,
-      `To: <${ALERT_TO}>`,
-      `Subject: ${cleanSub}`,
-      `Date: ${new Date().toUTCString()}`,
-      `Message-ID: <${crypto.randomUUID()}@websiterental.co.nz>`,
-      `MIME-Version: 1.0`,
-      `Content-Type: text/plain; charset="utf-8"`,
-      ``,
-      text,
-      ``
-    ].join("\r\n");
-    await env.EMAIL.send(new EmailMessage(ALERT_FROM, ALERT_TO, raw));
-  } catch {
-    // Non-blocking: D1 write already succeeded
+  const cleanSub = String(subject || "").replace(/[\r\n]+/g, " ").trim();
+  for (const recipient of ALERT_RECIPIENTS) {
+    try {
+      const raw = [
+        `From: WebsiteRental Portal <${ALERT_FROM}>`,
+        `To: <${recipient}>`,
+        `Subject: ${cleanSub}`,
+        `Date: ${new Date().toUTCString()}`,
+        `Message-ID: <${crypto.randomUUID()}@websiterental.co.nz>`,
+        `MIME-Version: 1.0`,
+        `Content-Type: text/plain; charset="utf-8"`,
+        ``,
+        text,
+        ``
+      ].join("\r\n");
+      await env.EMAIL.send(new EmailMessage(ALERT_FROM, recipient, raw));
+    } catch {
+      // Non-blocking: D1 write already succeeded and other recipients still deliver
+    }
   }
 }
 
@@ -370,11 +372,24 @@ async function handleAdminRoute(request, env, url, base, rest) {
 
   // Portfolio Command Centre
   if (!rest && method === "GET") {
-    const [{ results: sites }, { results: profiles }, { results: leads }, { results: requests }] = await Promise.all([
+    const todayNz = nzDay();
+    const monthKey = todayNz.slice(0, 7);
+    const [{ results: sites }, { results: profiles }, { results: leads }, { results: requests }, slotsRes] = await Promise.all([
       env.DB.prepare("SELECT * FROM sites ORDER BY hidden, name").all(),
       env.DB.prepare("SELECT * FROM site_profiles").all(),
       env.DB.prepare("SELECT * FROM leads ORDER BY id DESC LIMIT 40").all(),
-      env.DB.prepare("SELECT * FROM change_requests ORDER BY id DESC LIMIT 40").all()
+      env.DB.prepare("SELECT * FROM change_requests ORDER BY id DESC LIMIT 40").all(),
+      env.DB.prepare(
+        `SELECT ps.slot_number, ps.month_key, ps.lead_id, ps.ref_code, ps.created_at,
+                l.business_name, l.contact_name, l.email, l.phone, l.vertical, l.country
+         FROM preview_slots ps
+         JOIN leads l ON l.id = ps.lead_id
+         WHERE ps.month_key = ?
+         ORDER BY ps.slot_number ASC`
+      )
+        .bind(monthKey)
+        .all()
+        .catch(() => ({ results: [] }))
     ]);
     const pMap = new Map((profiles || []).map((p) => [p.site_id, p]));
     const rows = [];
@@ -387,10 +402,13 @@ async function handleAdminRoute(request, env, url, base, rest) {
         ? "New client site added and beacon enabled."
         : ok === "lead"
         ? "Lead status updated."
+        : ok === "released"
+        ? "Preview place released — that spot is open again."
         : ok === "req"
         ? "Change request updated."
         : "";
-    return html(adminPage(rows, leads || [], requests || [], base, flash));
+    const monthSlots = { monthKey, limit: 5, slots: slotsRes?.results || [] };
+    return html(adminPage(rows, leads || [], requests || [], base, flash, monthSlots));
   }
 
   // Onboard new client site
@@ -402,7 +420,7 @@ async function handleAdminRoute(request, env, url, base, rest) {
     const plan_tier = String(fd.get("plan_tier") || "Silver").trim();
     const vertical = String(fd.get("vertical") || "trades").trim();
     const country = String(fd.get("country") || "NZ").trim();
-    const limit = plan_tier === "Gold" ? 5 : plan_tier === "Bronze" ? 1 : 3;
+    const limit = plan_tier === "Gold" ? 5 : plan_tier === "Bronze" ? 0 : 3;
 
     if (id && name && domain) {
       const origins = JSON.stringify([`https://${domain}`, `https://www.${domain}`]);
@@ -417,6 +435,20 @@ async function handleAdminRoute(request, env, url, base, rest) {
       ]);
     }
     return redirect(`${base}?ok=site`);
+  }
+
+  // Release a monthly free preview place (private admin control)
+  const releaseMatch = rest.match(/^leads\/(\d+)\/release$/);
+  if (releaseMatch && method === "POST") {
+    const fd = await request.formData();
+    const rawReason = String(fd.get("reason") || "released").toLowerCase();
+    const reason = ["released", "spam", "test"].includes(rawReason) ? rawReason : "released";
+    const leadId = Number(releaseMatch[1]);
+    await env.DB.batch([
+      env.DB.prepare("DELETE FROM preview_slots WHERE lead_id = ?").bind(leadId),
+      env.DB.prepare("UPDATE leads SET slot_status = ?, updated_at = datetime('now') WHERE id = ?").bind(reason, leadId)
+    ]);
+    return redirect(`${base}?ok=released`);
   }
 
   // Update lead pipeline status
@@ -482,7 +514,8 @@ async function handleAdminRoute(request, env, url, base, rest) {
       const plan_tier = String(fd.get("plan_tier") || "Silver").slice(0, 30);
       const vertical = String(fd.get("vertical") || "general").slice(0, 30);
       const country = String(fd.get("country") || "NZ").slice(0, 40);
-      const limit = Math.max(1, Math.min(50, Number(fd.get("monthly_updates_limit") || 3)));
+      const rawLimit = fd.get("monthly_updates_limit");
+      const limit = Math.max(0, Math.min(50, rawLimit === null || rawLimit === "" ? 3 : Number(rawLimit)));
       const stage = String(fd.get("systemshire_stage") || "pillar_2").slice(0, 40);
       await env.DB.prepare(
         "INSERT INTO site_profiles (site_id, plan_tier, vertical, country, monthly_updates_limit, status, systemshire_stage, updated_at) VALUES (?, ?, ?, ?, ?, 'live', ?, datetime('now')) ON CONFLICT(site_id) DO UPDATE SET plan_tier=excluded.plan_tier, vertical=excluded.vertical, country=excluded.country, monthly_updates_limit=excluded.monthly_updates_limit, systemshire_stage=excluded.systemshire_stage, updated_at=datetime('now')"

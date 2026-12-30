@@ -1630,4 +1630,201 @@ h3 {
   .form-card {
     padding: 22px;
   }
+  .tools-teaser-grid {
+    grid-template-columns: 1fr;
+  }
 }
+
+/* ---------- Live Monthly Quota Pill ---------- */
+.quota-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 14px;
+  border-radius: 999px;
+  background: rgba(201, 147, 53, 0.16);
+  border: 1px solid rgba(201, 147, 53, 0.45);
+  color: #F3CA7A;
+  font-size: 13.5px;
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+.quota-pill::before {
+  content: "";
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #6EE7B7;
+  flex-shrink: 0;
+}
+
+.quota-pill.is-full {
+  background: rgba(245, 242, 235, 0.1);
+  border-color: rgba(245, 242, 235, 0.3);
+  color: var(--ink-on-dark);
+}
+
+.quota-pill.is-full::before {
+  background: var(--brass);
+}
+
+.quota-pill-light {
+  background: var(--brass-soft);
+  border-color: rgba(182, 130, 40, 0.4);
+  color: var(--forest);
+}
+
+.quota-pill-light.is-full {
+  background: var(--stone-alt);
+  border-color: var(--border);
+  color: var(--forest);
+}
+
+.quota-strip-text {
+  color: #F3CA7A;
+  font-weight: 600;
+}
+
+/* ---------- Sample Data & Try the Demo Tags ---------- */
+.sample-tag {
+  display: inline-flex;
+  align-items: center;
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: rgba(245, 242, 235, 0.12);
+  border: 1px solid rgba(245, 242, 235, 0.24);
+  color: #DFC38D;
+  vertical-align: middle;
+  white-space: nowrap;
+}
+
+.sample-tag-light {
+  background: rgba(21, 49, 39, 0.08);
+  border-color: rgba(21, 49, 39, 0.2);
+  color: var(--forest);
+}
+
+.demo-tag {
+  display: inline-flex;
+  align-items: center;
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: rgba(201, 147, 53, 0.18);
+  border: 1px solid rgba(201, 147, 53, 0.45);
+  color: #F3CA7A;
+  white-space: nowrap;
+}
+
+.demo-tag-light {
+  background: var(--brass-soft);
+  border-color: rgba(182, 130, 40, 0.4);
+  color: var(--forest);
+}
+
+/* ---------- SystemsHire Tools Teaser Cards ---------- */
+.tools-teaser-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  margin-top: 22px;
+}
+
+.tool-teaser-card {
+  background: rgba(245, 242, 235, 0.05);
+  border: 1px solid var(--border-dark);
+  border-radius: var(--radius);
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  text-decoration: none;
+  color: var(--ink-on-dark);
+  transition: border-color 0.16s ease, transform 0.16s ease, background 0.16s ease;
+}
+
+.tool-teaser-card:hover {
+  border-color: rgba(201, 147, 53, 0.6);
+  background: rgba(245, 242, 235, 0.08);
+  transform: translateY(-2px);
+}
+
+.tool-teaser-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.tool-teaser-card h4 {
+  font-family: var(--font-serif);
+  font-size: 19px;
+  margin: 0;
+  color: var(--ink-on-dark);
+}
+
+.tool-teaser-card p {
+  margin: 0;
+  font-size: 13.5px;
+  color: var(--ink-on-dark-muted);
+  line-height: 1.5;
+}
+
+.tool-teaser-link {
+  margin-top: auto;
+  padding-top: 6px;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--brass);
+}
+
+.parent-callout-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px;
+}
+
+.text-link-dark {
+  color: #F3CA7A;
+  font-weight: 700;
+  font-size: 14.5px;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.text-link-dark:hover {
+  color: #fff;
+}
+
+.kpi-head-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+
+.kpi-head-row small {
+  margin-bottom: 0;
+}
+
+.kpi-val-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+

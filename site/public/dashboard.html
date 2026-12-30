@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Live Client Dashboard | WebsiteRental by SystemsHire</title>
-  <meta name="description" content="Explore the interactive WebsiteRental Pillar 2 Digital Intelligence Dashboard: weekly visits, call/SMS/email/form tracking, Lead Inbox, Change Request queue, and SystemsHire upgrade advisor.">
+  <meta name="description" content="Explore the interactive WebsiteRental Pillar 2 Digital Intelligence Dashboard: weekly visits, call/SMS/email/form tracking, Lead Inbox, and Change Request queue.">
   <link rel="icon" type="image/svg+xml" href="/favicon.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -16,8 +16,8 @@
 
   <div class="parent-strip">
     <div class="container parent-strip-inner">
-      <div><strong>WebsiteRental Portal</strong> — Pillar 2 Digital Intelligence included with every rented website.</div>
-      <a href="https://systemshire.com" target="_blank" rel="noopener">Explore Parent Platform: systemshire.com ↗</a>
+      <div><span class="quota-strip-text" data-quota-text>Five free previews each month.</span></div>
+      <a href="https://systemshire.com" target="_blank" rel="noopener">Discover SystemsHire tools ↗</a>
     </div>
   </div>
 
@@ -33,14 +33,14 @@
       <nav aria-label="Primary navigation">
         <ul class="nav-links">
           <li><a href="/industries">Industries</a></li>
-          <li><a href="/#platform">SystemsHire Bridge</a></li>
+          <li><a href="/#platform">SystemsHire Tools</a></li>
           <li><a href="/dashboard" aria-current="page">Live Dashboard</a></li>
           <li><a href="/plans">Plans &amp; Pricing</a></li>
           <li><a href="https://systemshire.com" target="_blank" rel="noopener" class="nav-parent">SystemsHire ↗</a></li>
         </ul>
       </nav>
       <div class="nav-actions">
-        <a href="/#preview" class="btn btn-brass btn-sm btn-desktop">Claim Free Preview →</a>
+        <a href="/#preview" class="btn btn-brass btn-sm btn-desktop" data-quota-cta="nav">Claim Free Preview →</a>
         <button id="nav-toggle" class="nav-toggle" type="button" aria-expanded="false" aria-label="Toggle menu">Menu</button>
       </div>
     </div>
@@ -52,8 +52,11 @@
         <span class="eyebrow">Pillar 2 · Digital Intelligence Workspace</span>
         <h1>A real dashboard built for operators — not marketers.</h1>
         <p class="lead">
-          No complex Google Analytics menus. No tracking cookies. Switch between three interactive industry workspaces below, advance lead statuses, or queue a live change request to see exactly what every WebsiteRental client gets.
+          No complex Google Analytics menus. No tracking cookies. Switch between three interactive sample workspaces below, advance sample lead statuses, or queue a demo change request to see what every WebsiteRental client gets.
         </p>
+        <div style="margin-top:18px">
+          <span class="quota-pill" data-quota-pill><span data-quota-text>Five free previews each month.</span></span>
+        </div>
       </div>
     </section>
 
@@ -62,38 +65,54 @@
         <div class="dash-shell">
           <div class="dash-topbar">
             <div>
-              <strong id="dm-name" style="font-size:18px;display:block">Apex Electrical &amp; HVAC</strong>
-              <span id="dm-meta" style="font-size:12.5px;color:#9BB0A5;font-family:var(--font-mono)">apexelectrical-hvac.example · New Zealand / Australia · Silver · $109 NZD/mo</span>
+              <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
+                <strong id="dm-name" style="font-size:18px">Apex Electrical &amp; HVAC</strong>
+                <span class="sample-tag">Sample business</span>
+                <span class="sample-tag">Sample data</span>
+              </div>
+              <span id="dm-meta" style="font-size:12.5px;color:#9BB0A5;font-family:var(--font-mono)">apexelectrical-hvac.example (sample) · New Zealand / Australia · Silver · $109 NZD/mo</span>
             </div>
-            <div class="dash-switcher" role="group" aria-label="Choose interactive demo business">
-              <button type="button" class="dash-pill" aria-pressed="true" data-demo-ws="trades">Field Trades Demo</button>
-              <button type="button" class="dash-pill" aria-pressed="false" data-demo-ws="workshops">Workshop &amp; Marine Demo</button>
-              <button type="button" class="dash-pill" aria-pressed="false" data-demo-ws="hire">Equipment Hire Demo</button>
+            <div class="dash-switcher" role="group" aria-label="Choose interactive sample business">
+              <button type="button" class="dash-pill" aria-pressed="true" data-demo-ws="trades">Field Trades (Sample)</button>
+              <button type="button" class="dash-pill" aria-pressed="false" data-demo-ws="workshops">Workshop &amp; Marine (Sample)</button>
+              <button type="button" class="dash-pill" aria-pressed="false" data-demo-ws="hire">Equipment Hire (Sample)</button>
             </div>
           </div>
 
           <div class="dash-body">
-            <!-- KPI Row -->
+            <!-- KPI Row (every figure labelled as sample data) -->
             <div class="kpi-grid">
               <div class="kpi-card">
-                <small>Visits This Week</small>
+                <div class="kpi-head-row">
+                  <small>Visits This Week</small>
+                  <span class="sample-tag">Sample data</span>
+                </div>
                 <div id="dm-visits" class="kpi-val">418</div>
-                <span id="dm-visits-delta" class="kpi-delta">+19% vs last week</span>
+                <span id="dm-visits-delta" class="kpi-delta">+19% vs last week (sample)</span>
               </div>
               <div class="kpi-card">
-                <small>Calls &amp; Enquiries</small>
+                <div class="kpi-head-row">
+                  <small>Calls &amp; Enquiries</small>
+                  <span class="sample-tag">Sample data</span>
+                </div>
                 <div id="dm-enquiries" class="kpi-val">27</div>
-                <span id="dm-enquiries-delta" class="kpi-delta">+24% vs last week</span>
+                <span id="dm-enquiries-delta" class="kpi-delta">+24% vs last week (sample)</span>
               </div>
               <div class="kpi-card">
-                <small>Enquiry Conversion</small>
+                <div class="kpi-head-row">
+                  <small>Enquiry Conversion</small>
+                  <span class="sample-tag">Sample data</span>
+                </div>
                 <div id="dm-conv" class="kpi-val">6.5%</div>
-                <span id="dm-breakdown" class="kpi-delta" style="color:#B8C7BF;font-weight:500">14 calls · 6 texts · 3 emails · 4 forms</span>
+                <span id="dm-breakdown" class="kpi-delta" style="color:#B8C7BF;font-weight:500">14 calls · 6 texts · 3 emails · 4 forms (sample)</span>
               </div>
               <div class="kpi-card">
-                <small>Monthly Updates Remaining</small>
+                <div class="kpi-head-row">
+                  <small>Monthly Updates Remaining</small>
+                  <span class="sample-tag">Sample data</span>
+                </div>
                 <div id="dm-updates" class="kpi-val">2 / 3</div>
-                <span id="dm-updates-sub" class="kpi-delta" style="color:#DFC38D">1 used this month · 99.98% uptime</span>
+                <span id="dm-updates-sub" class="kpi-delta" style="color:#DFC38D">1 used this month · 99.98% uptime (sample)</span>
               </div>
             </div>
 
@@ -102,22 +121,22 @@
               <div class="dash-panel">
                 <h3>
                   <span>12-Week Traffic &amp; Enquiries</span>
-                  <span class="dash-badge">PRIVACY-FIRST · D1 BACKED</span>
+                  <span class="sample-tag">Sample data</span>
                 </h3>
                 <div id="dm-chart"></div>
-                <div style="display:flex;gap:18px;font-size:12.5px;color:#B8C7BF;margin-top:8px">
-                  <span><span style="color:#C99335">●</span> Website Visits</span>
-                  <span><span style="color:#6EE7B7">●</span> Calls, Texts, Emails &amp; Form Leads</span>
+                <div style="display:flex;gap:18px;flex-wrap:wrap;font-size:12.5px;color:#B8C7BF;margin-top:8px">
+                  <span><span style="color:#C99335">●</span> Website Visits (sample)</span>
+                  <span><span style="color:#6EE7B7">●</span> Calls, Texts, Emails &amp; Form Leads (sample)</span>
                 </div>
               </div>
 
               <div class="dash-panel">
                 <h3>
                   <span>Live Enquiry Inbox</span>
-                  <span class="dash-badge">CLICK STATUS CHIP TO ADVANCE</span>
+                  <span class="sample-tag">Sample leads · Click status</span>
                 </h3>
                 <table class="dash-table">
-                  <thead><tr><th>Enquiry</th><th>Channel</th><th class="num">Stage</th></tr></thead>
+                  <thead><tr><th>Enquiry (Sample)</th><th>Channel</th><th class="num">Stage</th></tr></thead>
                   <tbody id="dm-leads"></tbody>
                 </table>
               </div>
@@ -127,16 +146,16 @@
             <div class="dash-columns">
               <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px">
                 <div class="dash-panel">
-                  <h3><span>Top Pages</span><span class="dash-badge">4 WEEKS</span></h3>
+                  <h3><span>Top Pages</span><span class="sample-tag">Sample data</span></h3>
                   <table class="dash-table">
-                    <thead><tr><th>Path</th><th class="num">Views</th></tr></thead>
+                    <thead><tr><th>Path (Sample)</th><th class="num">Views (Sample)</th></tr></thead>
                     <tbody id="dm-pages"></tbody>
                   </table>
                 </div>
                 <div class="dash-panel">
-                  <h3><span>Where Visitors Came From</span><span class="dash-badge">4 WEEKS</span></h3>
+                  <h3><span>Where Visitors Came From</span><span class="sample-tag">Sample data</span></h3>
                   <table class="dash-table">
-                    <thead><tr><th>Source</th><th class="num">Views</th></tr></thead>
+                    <thead><tr><th>Source (Sample)</th><th class="num">Views (Sample)</th></tr></thead>
                     <tbody id="dm-refs"></tbody>
                   </table>
                 </div>
@@ -146,7 +165,7 @@
               <div class="dash-panel">
                 <h3>
                   <span>Website Change Request Queue</span>
-                  <span class="dash-badge">TRY SUBMITTING ONE</span>
+                  <span class="sample-tag">Sample queue · Interactive</span>
                 </h3>
                 <form id="demo-request-form" style="display:grid;grid-template-columns:1fr auto;gap:8px;margin-bottom:12px">
                   <input id="demo-req-title" class="dark-input" type="text" required placeholder="e.g. Update winter callout hours or add fleet photo...">
@@ -156,23 +175,29 @@
                     <option value="Services">Services</option>
                     <option value="Pricing">Pricing</option>
                   </select>
-                  <button type="submit" class="btn btn-brass btn-sm" style="grid-column:1 / -1">Queue Website Update (Live Demo)</button>
+                  <button type="submit" class="btn btn-brass btn-sm" style="grid-column:1 / -1">Queue Website Update (Interactive Sample)</button>
                 </form>
                 <div id="demo-req-feedback" style="font-size:12.5px;color:#6EE7B7;min-height:18px;margin-bottom:8px"></div>
                 <table class="dash-table">
-                  <thead><tr><th>Request</th><th class="num">Status</th></tr></thead>
+                  <thead><tr><th>Request (Sample)</th><th class="num">Status</th></tr></thead>
                   <tbody id="dm-requests"></tbody>
                 </table>
               </div>
             </div>
 
-            <!-- SystemsHire Upgrade Bridge inside Dashboard -->
+            <!-- SystemsHire Teaser inside Dashboard -->
             <div style="margin-top:18px;background:rgba(201,147,53,0.1);border:1px solid rgba(201,147,53,0.4);border-radius:14px;padding:20px 22px;display:flex;justify-content:space-between;align-items:center;gap:18px;flex-wrap:wrap">
               <div style="max-width:66ch">
-                <strong id="dm-upgrade-title" style="display:block;font-size:16px;color:#F3CA7A;margin-bottom:4px">Ready for SystemsHire Pillar 3: Workforce &amp; Compliance</strong>
-                <p id="dm-upgrade-copy" style="margin:0;font-size:14px;color:#E2EBE6"></p>
+                <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:6px">
+                  <strong id="dm-tool-title" style="font-size:16px;color:#F3CA7A">Your website brings the work in. What would help you run it?</strong>
+                  <span class="demo-tag">Try the demo</span>
+                </div>
+                <p id="dm-tool-copy" style="margin:0;font-size:14px;color:#E2EBE6">Bookings, jobs, timesheets, safety records. Discover the tools we're building for owner-led businesses, and try them for yourself.</p>
               </div>
-              <a href="https://systemshire.com" target="_blank" rel="noopener" class="btn btn-brass btn-sm">Explore SystemsHire Pillar 3 ↗</a>
+              <div class="parent-callout-actions">
+                <a id="dm-tool-link" href="https://systemshire.com/modules/intelligence" target="_blank" rel="noopener" class="btn btn-brass btn-sm">Discover the tools ↗</a>
+                <a href="/?interest=systemshire_early_access#preview" class="text-link-dark">Be first in line →</a>
+              </div>
             </div>
           </div>
         </div>
@@ -196,10 +221,13 @@
           <div class="form-card" style="padding:26px;background:var(--forest-deep);color:var(--ink-on-dark);border-color:var(--border-dark)">
             <span class="eyebrow" style="color:var(--brass)">New to WebsiteRental?</span>
             <h3 style="margin-bottom:10px;color:var(--ink-on-dark)">Get Your Own Site + Dashboard</h3>
-            <p style="margin:0 0 18px;font-size:14.5px;color:var(--ink-on-dark-muted)">
-              Every Bronze, Silver, and Gold rental includes this exact privacy-first dashboard, change-request queue, and direct SystemsHire upgrade path — with zero upfront build fee.
+            <p style="margin:0 0 14px;font-size:14.5px;color:var(--ink-on-dark-muted)">
+              Every Bronze, Silver, and Gold rental includes this exact privacy-first dashboard and change-request queue — with zero upfront build fee.
             </p>
-            <a href="/#preview" class="btn btn-brass btn-sm">Claim Free Live Website Preview →</a>
+            <div style="margin-bottom:16px">
+              <span class="quota-pill" data-quota-pill><span data-quota-text>Five free previews each month.</span></span>
+            </div>
+            <a href="/#preview" class="btn btn-brass btn-sm" data-quota-cta="hero">Claim Free Live Website Preview →</a>
           </div>
         </div>
       </div>
@@ -221,6 +249,7 @@
     </div>
   </footer>
 
+  <!--WR_QUOTA_SCRIPT-->
   <script src="/app.js"></script>
 </body>
 </html>

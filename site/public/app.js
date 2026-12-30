@@ -1,6 +1,12 @@
-/* WebsiteRental — by SystemsHire | Interactive Platform & Dashboard Engine */
+/* WebsiteRental — by SystemsHire | Interactive Platform, Live Quota & Sample Dashboard Engine */
 (function () {
   "use strict";
+
+  function escapeHtml(v) {
+    return String(v ?? "").replace(/[&<>"']/g, (c) => ({
+      "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+    }[c]));
+  }
 
   // ---------- 1. Mobile Navigation ----------
   const header = document.querySelector(".site-header");
@@ -12,11 +18,11 @@
     });
   }
 
-  // ---------- 2. Hero Interactive 3-Vertical Live Preview ----------
+  // ---------- 2. Hero Interactive 3-Vertical Sample Preview ----------
   const VERTICAL_PREVIEWS = {
     trades: {
-      url: "https://apexelectrical-hvac.example",
-      tag: "FIELD TRADES",
+      url: "https://apexelectrical-hvac.example (sample)",
+      tag: "SAMPLE · FIELD TRADES",
       brand: "Apex Electrical & HVAC",
       navRight: "Services · Commercial · 24/7 Callout",
       img: "/assets/vertical-trades.jpg",
@@ -24,14 +30,14 @@
       headline: "Commercial electrical & climate systems, done right the first time.",
       sub: "Certified fault response, switchboard upgrades, and preventative HVAC maintenance across metro and regional sites.",
       cta: "Request Same-Day Quote",
-      pills: ["24/7 Fault Callout", "Licensed Technicians", "Direct Job Tracking"],
-      bridgeTitle: "Feeds into SystemsHire Pillar 3 → Workforce, Contractor DB & Compliance",
-      bridgeSub: "Start with a high-converting trade site. Add field scheduling & compliance when your crew grows.",
+      pills: ["24/7 Fault Callout", "Licensed Technicians", "Sample preview"],
+      bridgeTitle: "Sample layout for Field Trades",
+      bridgeSub: "We build a private live preview tailored to your actual business name, services, and service area.",
       verticalKey: "trades"
     },
     workshops: {
-      url: "https://harbourmarine-diesel.example",
-      tag: "WORKSHOP & ENGINEERING",
+      url: "https://harbourmarine-diesel.example (sample)",
+      tag: "SAMPLE · WORKSHOPS",
       brand: "Harbour Marine & Diesel",
       navRight: "Bay Bookings · Diagnostics · Fleet Care",
       img: "/assets/hero-operations.jpg",
@@ -39,24 +45,24 @@
       headline: "Precision diesel, marine & heavy workshop care without the guesswork.",
       sub: "Book bay slots online, view transparent inspection scopes, and get fast turnaround for commercial fleets and vessels.",
       cta: "Book a Workshop Bay",
-      pills: ["Diagnostic Bays", "Fleet Servicing", "Transparent Scope"],
-      bridgeTitle: "Feeds into SystemsHire Pillar 3 → Workshop & Jobs Module",
-      bridgeSub: "Capture service enquiries today; graduate into live job cards, parts tracking & bay scheduling.",
+      pills: ["Diagnostic Bays", "Fleet Servicing", "Sample preview"],
+      bridgeTitle: "Sample layout for Workshops",
+      bridgeSub: "We build a private live preview tailored to your actual workshop capabilities, bays, and local area.",
       verticalKey: "workshops"
     },
     hire: {
-      url: "https://southernaccess-hire.example",
-      tag: "EQUIPMENT & HIRE",
+      url: "https://southernaccess-hire.example (sample)",
+      tag: "SAMPLE · EQUIPMENT HIRE",
       brand: "Southern Access & Hire",
       navRight: "Fleet Catalogue · Site Delivery · Account Hire",
       img: "/assets/hero-operations.jpg",
       alt: "Operations manager reviewing equipment hire fleet availability and dispatch schedules",
       headline: "Earthmoving, access & site equipment delivered on schedule.",
-      sub: "Browse live fleet categories, request day or project-rate quotes in 60 seconds, and keep every site moving.",
+      sub: "Browse fleet categories, request day or project-rate quotes in 60 seconds, and keep every site moving.",
       cta: "Check Fleet Availability",
-      pills: ["Excavators & Scissor Lifts", "Same-Day Dispatch", "Trade Accounts"],
-      bridgeTitle: "Feeds into SystemsHire Pillar 3 → Booking & Hire Module",
-      bridgeSub: "Turn website quote requests directly into calendar availability, hire agreements & return checks.",
+      pills: ["Excavators & Scissor Lifts", "Same-Day Dispatch", "Sample preview"],
+      bridgeTitle: "Sample layout for Equipment Hire",
+      bridgeSub: "We build a private live preview tailored to your actual fleet categories, delivery zones, and quote flow.",
       verticalKey: "hire"
     }
   };
@@ -78,7 +84,6 @@
     set("pv-nav-right", d.navRight);
     set("pv-headline", d.headline);
     set("pv-sub", d.sub);
-    set("pv-cta", d.cta);
     set("pv-bridge-title", d.bridgeTitle);
     set("pv-bridge-sub", d.bridgeSub);
 
@@ -95,7 +100,7 @@
     }
     const actionLink = document.getElementById("pv-action-link");
     if (actionLink) {
-      actionLink.href = `#preview`;
+      actionLink.href = "#preview";
       actionLink.dataset.selectVertical = d.verticalKey;
     }
   }
@@ -104,8 +109,122 @@
     btn.addEventListener("click", () => renderHeroPreview(btn.dataset.previewTab));
   });
 
-  // ---------- 3. International Currency Guide Switcher ----------
-  // NZD is base billing currency; USD / AUD / GBP provide transparent international planning guides.
+  // ---------- 3. Live Server-Counted Monthly Preview Quota ----------
+  let currentQuota = window.__WR_QUOTA__ || null;
+
+  function updateSubmitButtonLabel() {
+    const submitBtn = document.querySelector("[data-quota-submit]");
+    if (!submitBtn) return;
+    const interestEl = document.getElementById("enquiry-interest");
+    const interest = interestEl ? interestEl.value : "website_preview";
+
+    if (interest === "systemshire_early_access") {
+      submitBtn.textContent = "Be First in Line for SystemsHire →";
+      return;
+    }
+    if (interest === "dashboard_demo") {
+      submitBtn.textContent = "Request Dashboard Walkthrough →";
+      return;
+    }
+    if (currentQuota && currentQuota.full) {
+      submitBtn.textContent = `Join the list for ${currentQuota.next_month_name} →`;
+    } else {
+      submitBtn.textContent = "Claim My Free Live Preview →";
+    }
+  }
+
+  function applyQuota(q) {
+    if (!q || typeof q.remaining !== "number") return;
+    currentQuota = q;
+    const isFull = Boolean(q.full || q.remaining <= 0);
+    const offerText =
+      q.offer_text ||
+      (isFull
+        ? `This month's free previews are taken. Join the list for ${q.next_month_name}.`
+        : `Five free previews each month. ${q.remaining} left in ${q.month_name}.`);
+
+    document.querySelectorAll("[data-quota-text]").forEach((el) => {
+      el.textContent = offerText;
+    });
+
+    document.querySelectorAll("[data-quota-pill]").forEach((el) => {
+      el.classList.toggle("is-full", isFull);
+    });
+
+    document.querySelectorAll("[data-quota-cta]").forEach((el) => {
+      const kind = el.dataset.quotaCta;
+      if (isFull) {
+        if (kind === "nav") {
+          el.textContent = `Join ${q.next_month_name} List →`;
+        } else if (kind === "hero") {
+          el.textContent = `Join the list for ${q.next_month_name} →`;
+        } else if (kind === "compact") {
+          el.textContent = `Join ${q.next_month_name} list →`;
+        } else if (kind === "vertical") {
+          const lbl = el.dataset.verticalLabel || "";
+          el.textContent = lbl ? `Join ${q.next_month_name} List (${lbl}) →` : `Join ${q.next_month_name} List →`;
+        } else if (kind === "plan") {
+          const lbl = el.dataset.planLabel || "";
+          el.textContent = lbl ? `Join ${q.next_month_name} List (${lbl})` : `Join ${q.next_month_name} List`;
+        }
+      } else {
+        if (kind === "nav") {
+          el.textContent = "Claim Free Preview →";
+        } else if (kind === "hero") {
+          el.textContent = "Claim Your Free Live Preview →";
+        } else if (kind === "compact") {
+          el.textContent = "Build mine →";
+        } else if (kind === "vertical") {
+          const lbl = el.dataset.verticalLabel || "Website";
+          const prefix = lbl === "Equipment Hire" ? "Preview an" : "Preview a";
+          el.textContent = `${prefix} ${lbl} Site →`;
+        } else if (kind === "plan") {
+          const lbl = el.dataset.planLabel || "";
+          el.textContent = lbl === "Silver" ? "Claim Free Silver Preview →" : `Claim Free ${lbl} Preview`;
+        }
+      }
+    });
+
+    const eyebrowEl = document.querySelector("[data-quota-eyebrow]");
+    const headingEl = document.querySelector("[data-quota-form-heading]");
+    const leadEl = document.querySelector("[data-quota-form-lead]");
+    const previewOpt = document.querySelector("[data-quota-interest-preview]");
+
+    if (isFull) {
+      if (eyebrowEl) eyebrowEl.textContent = `${q.month_name} Free Previews Taken · ${q.next_month_name} List Open`;
+      if (headingEl) headingEl.textContent = `This month's free previews are taken. Join the list for ${q.next_month_name}.`;
+      if (leadEl) {
+        leadEl.textContent = `Our five free previews for ${q.month_name} are taken, and the form stays open for ${q.next_month_name}. Send your brief below to hold your place on next month's list (resets 1st of the month, New Zealand time).`;
+      }
+      if (previewOpt) previewOpt.textContent = `Join the list for ${q.next_month_name} (Free Preview)`;
+    } else {
+      if (eyebrowEl) eyebrowEl.textContent = "Free Private Website Preview";
+      if (headingEl) headingEl.textContent = "See your business looking unmistakably confident online.";
+      if (leadEl) {
+        leadEl.textContent =
+          "Submit your details below. Your request goes straight into our build desk (no clunky email app popups) with an instant reference number.";
+      }
+      if (previewOpt) previewOpt.textContent = "Free Live Website Preview";
+    }
+
+    updateSubmitButtonLabel();
+  }
+
+  async function refreshQuotaFromServer() {
+    try {
+      const res = await fetch("/api/preview-quota", { cache: "no-store" });
+      if (!res.ok) return;
+      const data = await res.json();
+      if (data && data.ok) applyQuota(data);
+    } catch {
+      // Keep SSR quota if offline
+    }
+  }
+
+  if (currentQuota) applyQuota(currentQuota);
+  refreshQuotaFromServer();
+
+  // ---------- 4. International Currency Guide Switcher ----------
   const CURRENCIES = {
     NZD: { symbol: "$", rate: 1, suffix: "NZD", taxNote: "+ GST (NZ) · Base billing currency", approx: false },
     USD: { symbol: "$", rate: 0.59, suffix: "USD", taxNote: "Approx. guide · Billed in NZD (no NZ GST for overseas clients)", approx: true },
@@ -153,25 +272,37 @@
     btn.addEventListener("click", () => updateCurrency(btn.dataset.currency));
   });
 
-  // ---------- 4. Pre-fill Form from Vertical / Plan CTAs & URL Params ----------
+  // ---------- 5. Pre-fill Form from Vertical / Plan / SystemsHire CTAs & URL Params ----------
   function prefillForm({ vertical, plan, interest }) {
     const vEl = document.getElementById("enquiry-vertical");
     const pEl = document.getElementById("enquiry-plan");
     const iEl = document.getElementById("enquiry-interest");
     if (vertical && vEl) vEl.value = vertical;
     if (plan && pEl) pEl.value = plan;
-    if (interest && iEl) iEl.value = interest;
+    if (interest && iEl) {
+      iEl.value = interest;
+      updateSubmitButtonLabel();
+    }
   }
 
   document.addEventListener("click", (e) => {
-    const trigger = e.target.closest("[data-select-vertical], [data-select-plan]");
+    const trigger = e.target.closest("[data-select-vertical], [data-select-plan], [data-select-interest]");
     if (!trigger) return;
     prefillForm({
       vertical: trigger.dataset.selectVertical,
       plan: trigger.dataset.selectPlan,
       interest: trigger.dataset.selectInterest
     });
+    const bizInput = document.getElementById("enquiry-business");
+    if (bizInput && trigger.getAttribute("href") === "#preview") {
+      setTimeout(() => bizInput.focus({ preventScroll: true }), 350);
+    }
   });
+
+  const interestSelect = document.getElementById("enquiry-interest");
+  if (interestSelect) {
+    interestSelect.addEventListener("change", updateSubmitButtonLabel);
+  }
 
   const params = new URLSearchParams(window.location.search);
   if (params.get("vertical") || params.get("plan") || params.get("interest")) {
@@ -182,14 +313,13 @@
     });
   }
 
-  // ---------- 5. Real Server-Side Enquiry Form (POST /api/enquiry) ----------
+  // ---------- 6. Real Server-Side Enquiry Form (POST /api/enquiry) ----------
   const enquiryForm = document.getElementById("preview-enquiry-form");
   if (enquiryForm) {
     enquiryForm.addEventListener("submit", async (e) => {
       e.preventDefault();
       const statusEl = document.getElementById("enquiry-status");
       const submitBtn = enquiryForm.querySelector('button[type="submit"]');
-      const originalText = submitBtn ? submitBtn.textContent : "Claim Free Live Preview";
 
       const fd = new FormData(enquiryForm);
       const payload = {
@@ -202,6 +332,7 @@
         email: fd.get("email"),
         plan: fd.get("plan"),
         current_url: fd.get("current_url"),
+        current_tools: fd.get("current_tools"),
         interest: fd.get("interest"),
         notes: fd.get("notes"),
         company_fax: fd.get("company_fax")
@@ -209,7 +340,7 @@
 
       if (submitBtn) {
         submitBtn.disabled = true;
-        submitBtn.textContent = "Logging your preview brief...";
+        submitBtn.textContent = "Submitting your request...";
       }
       if (statusEl) {
         statusEl.className = "form-status";
@@ -226,30 +357,45 @@
         if (!res.ok || !data.ok) {
           throw new Error(data.error || "Could not submit your request. Please try again.");
         }
+
+        if (data.quota) {
+          applyQuota(data.quota);
+        } else {
+          refreshQuotaFromServer();
+        }
+
         if (statusEl) {
           statusEl.className = "form-status is-success";
+          let title = `Request received — Ref ${escapeHtml(data.ref_code)}.`;
+          if (data.slot_status === "claimed") {
+            title = `Free preview place confirmed — Ref ${escapeHtml(data.ref_code)}.`;
+          } else if (data.slot_status === "waitlist") {
+            title = `Added to the ${escapeHtml(data.waitlist_month || "next month")} list — Ref ${escapeHtml(data.ref_code)}.`;
+          } else if (data.slot_status === "duplicate") {
+            title = `Details added to your existing place — Ref ${escapeHtml(data.existing_ref_code || data.ref_code)}.`;
+          } else if (data.slot_status === "test") {
+            title = `Test submission logged — Ref ${escapeHtml(data.ref_code)} (no place used).`;
+          }
           statusEl.innerHTML =
-            `<strong>Preview brief received — Ref ${escapeHtml(data.ref_code)}.</strong><br>` +
-            `We have logged <strong>${escapeHtml(data.business_name)}</strong> and will send your private live preview link once ready. ` +
-            `Want to see what comes after your website? <a href="https://systemshire.com" target="_blank" rel="noopener" style="color:#153127;font-weight:700;">Explore SystemsHire interactive modules ↗</a>`;
+            `<strong>${title}</strong><br>${escapeHtml(data.message || "")}`;
         }
         enquiryForm.reset();
         updateCurrency(activeCurrency);
       } catch (err) {
         if (statusEl) {
           statusEl.className = "form-status is-error";
-          statusEl.textContent = err.message || "Something went wrong. Please email richard@websiterental.co.nz directly.";
+          statusEl.textContent = err.message || "Something went wrong. Please email richard@systemshire.com directly.";
         }
       } finally {
         if (submitBtn) {
           submitBtn.disabled = false;
-          submitBtn.textContent = originalText;
+          updateSubmitButtonLabel();
         }
       }
     });
   }
 
-  // ---------- 6. Interactive Functional Dashboard Demo Engine ----------
+  // ---------- 7. Interactive Sample Dashboard Engine (All Data Clearly Labelled) ----------
   const DEMO_WORKSPACES = {
     trades: {
       name: "Apex Electrical & HVAC",
@@ -292,15 +438,15 @@
         { source: "linkedin.com", views: 61 }
       ],
       leads: [
-        { id: "LD-41", from: "Kerr Commercial Group", channel: "Web Form", summary: "3-phase switchboard compliance upgrade — 4 units", status: "New", time: "2h ago" },
+        { id: "LD-41", from: "Kerr Commercial Group", channel: "Web Form", summary: "3-phase switchboard compliance quote — 4 units", status: "New", time: "2h ago" },
         { id: "LD-40", from: "M. Patel (Facilities)", channel: "Phone Call", summary: "Quarterly HVAC preventative service contract quote", status: "Quoted", time: "Yesterday" },
         { id: "LD-39", from: "Northport Logistics", channel: "SMS Tap", summary: "Urgent warehouse lighting circuit fault", status: "Booked", time: "2 days ago" }
       ],
       requests: [
         { title: "Add thermal imaging inspection photos to Commercial page", category: "Photos", status: "Completed", date: "19 Dec" }
       ],
-      upgradeTitle: "Ready for SystemsHire Pillar 3: Workforce & Compliance",
-      upgradeCopy: "You logged 27 qualified trade enquiries this week. Connect your site leads straight into SystemsHire contractor scheduling, time tracking, and H&S sign-offs."
+      demoUrl: "https://systemshire.com/modules/intelligence",
+      demoLabel: "Try Management Intelligence demo ↗"
     },
     workshops: {
       name: "Harbour Marine & Diesel",
@@ -351,8 +497,8 @@
         { title: "Update January bay lead-time banner to 48-hour turnaround", category: "Content", status: "In Progress", date: "28 Dec" },
         { title: "Publish new marine generator servicing rate table", category: "Pricing", status: "Completed", date: "14 Dec" }
       ],
-      upgradeTitle: "Ready for SystemsHire Pillar 3: Workshop & Jobs",
-      upgradeCopy: "34 workshop booking enquiries this week. Graduate from email follow-ups to live SystemsHire bay scheduling, job cards, parts margin tracking, and technician sign-off."
+      demoUrl: "https://systemshire.com/modules/workshop",
+      demoLabel: "Try Workshop & Jobs demo ↗"
     },
     hire: {
       name: "Southern Access & Hire",
@@ -402,16 +548,10 @@
       requests: [
         { title: "Add 3 new electric 26ft scissor lifts to Fleet Catalogue", category: "Services", status: "Completed", date: "21 Dec" }
       ],
-      upgradeTitle: "Ready for SystemsHire Pillar 3: Booking & Hire",
-      upgradeCopy: "46 equipment quote requests this week. Plug WebsiteRental directly into SystemsHire's live fleet availability calendar, digital hire agreements, and return inspections."
+      demoUrl: "https://systemshire.com/modules/hire",
+      demoLabel: "Try Booking & Hire demo ↗"
     }
   };
-
-  function escapeHtml(v) {
-    return String(v ?? "").replace(/[&<>"']/g, (c) => ({
-      "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
-    }[c]));
-  }
 
   function buildChartSvg(weeks) {
     const W = 640, H = 220, L = 42, R = 16, T = 18, B = 32;
@@ -419,7 +559,6 @@
     const nice = Math.ceil(maxV / 50) * 50;
     const x = (i) => L + (i * (W - L - R)) / (weeks.length - 1);
     const y = (v) => T + (H - T - B) * (1 - v / nice);
-    // Scale enquiries slightly on visual overlay or plot on same axis cleanly
     const maxE = Math.max(10, ...weeks.map((w) => w.enquiries));
     const yE = (v) => T + (H - T - B) * (1 - (v / (maxE * 1.45)));
 
@@ -440,13 +579,13 @@
     const ePts = weeks.map((w, i) => `${x(i).toFixed(1)},${yE(w.enquiries).toFixed(1)}`).join(" ");
 
     const vDots = weeks.map((w, i) =>
-      `<circle cx="${x(i).toFixed(1)}" cy="${y(w.visits).toFixed(1)}" r="3.6" fill="#C99335"><title>${escapeHtml(w.label)}: ${w.visits} visits</title></circle>`
+      `<circle cx="${x(i).toFixed(1)}" cy="${y(w.visits).toFixed(1)}" r="3.6" fill="#C99335"><title>${escapeHtml(w.label)} (sample): ${w.visits} visits</title></circle>`
     ).join("");
     const eDots = weeks.map((w, i) =>
-      `<circle cx="${x(i).toFixed(1)}" cy="${yE(w.enquiries).toFixed(1)}" r="3.4" fill="#6EE7B7"><title>${escapeHtml(w.label)}: ${w.enquiries} enquiries</title></circle>`
+      `<circle cx="${x(i).toFixed(1)}" cy="${yE(w.enquiries).toFixed(1)}" r="3.4" fill="#6EE7B7"><title>${escapeHtml(w.label)} (sample): ${w.enquiries} enquiries</title></circle>`
     ).join("");
 
-    return `<svg viewBox="0 0 ${W} ${H}" style="width:100%;height:auto;display:block" role="img" aria-label="12-week website visits and enquiries chart">
+    return `<svg viewBox="0 0 ${W} ${H}" style="width:100%;height:auto;display:block" role="img" aria-label="Sample 12-week website visits and enquiries chart">
       <defs>
         <linearGradient id="wrArea" x1="0" y1="0" x2="0" y2="1">
           <stop offset="0%" stop-color="#C99335" stop-opacity="0.28"/>
@@ -476,17 +615,21 @@
     };
 
     set("dm-name", ws.name);
-    set("dm-meta", `${ws.domain} · ${ws.region} · ${ws.plan}`);
+    set("dm-meta", `${ws.domain} (sample) · ${ws.region} · ${ws.plan}`);
     set("dm-visits", ws.visitsWeek.toLocaleString());
-    set("dm-visits-delta", ws.visitsDelta);
+    set("dm-visits-delta", `${ws.visitsDelta} (sample)`);
     set("dm-enquiries", ws.enquiriesWeek.toLocaleString());
-    set("dm-enquiries-delta", ws.enquiriesDelta);
+    set("dm-enquiries-delta", `${ws.enquiriesDelta} (sample)`);
     set("dm-conv", ws.convRate);
     set("dm-updates", `${Math.max(0, ws.updatesLimit - ws.updatesUsed)} / ${ws.updatesLimit}`);
-    set("dm-updates-sub", `${ws.updatesUsed} used this month · ${ws.uptime} uptime`);
-    set("dm-breakdown", `${ws.breakdown.call} calls · ${ws.breakdown.sms} texts · ${ws.breakdown.email} emails · ${ws.breakdown.form} forms`);
-    set("dm-upgrade-title", ws.upgradeTitle);
-    set("dm-upgrade-copy", ws.upgradeCopy);
+    set("dm-updates-sub", `${ws.updatesUsed} used this month · ${ws.uptime} uptime (sample)`);
+    set("dm-breakdown", `${ws.breakdown.call} calls · ${ws.breakdown.sms} texts · ${ws.breakdown.email} emails · ${ws.breakdown.form} forms (sample)`);
+
+    const toolLink = document.getElementById("dm-tool-link");
+    if (toolLink) {
+      toolLink.href = ws.demoUrl;
+      toolLink.textContent = ws.demoLabel;
+    }
 
     const chartEl = document.getElementById("dm-chart");
     if (chartEl) chartEl.innerHTML = buildChartSvg(ws.weeks);
@@ -494,14 +637,14 @@
     const pagesEl = document.getElementById("dm-pages");
     if (pagesEl) {
       pagesEl.innerHTML = ws.topPages
-        .map((p) => `<tr><td>${escapeHtml(p.page)}</td><td class="num">${p.views}</td></tr>`)
+        .map((p) => `<tr><td>${escapeHtml(p.page)} <span class="sample-tag" style="font-size:9px;margin-left:4px">Sample</span></td><td class="num">${p.views}</td></tr>`)
         .join("");
     }
 
     const refsEl = document.getElementById("dm-refs");
     if (refsEl) {
       refsEl.innerHTML = ws.topRefs
-        .map((r) => `<tr><td>${escapeHtml(r.source)}</td><td class="num">${r.views}</td></tr>`)
+        .map((r) => `<tr><td>${escapeHtml(r.source)} <span class="sample-tag" style="font-size:9px;margin-left:4px">Sample</span></td><td class="num">${r.views}</td></tr>`)
         .join("");
     }
 
@@ -510,9 +653,13 @@
       leadsEl.innerHTML = ws.leads.map((l, idx) => {
         const cls = l.status === "Booked" ? "status-done" : l.status === "Quoted" ? "status-progress" : "status-open";
         return `<tr>
-          <td><strong style="color:#F5F2EB">${escapeHtml(l.from)}</strong><br><span style="font-size:12px;color:#9BB0A5">${escapeHtml(l.summary)}</span></td>
+          <td>
+            <strong style="color:#F5F2EB">${escapeHtml(l.from)}</strong>
+            <span class="sample-tag" style="font-size:9px;margin-left:6px">Sample lead</span>
+            <br><span style="font-size:12px;color:#9BB0A5">${escapeHtml(l.summary)}</span>
+          </td>
           <td>${escapeHtml(l.channel)}<br><span style="font-size:11.5px;color:#9BB0A5">${escapeHtml(l.time)}</span></td>
-          <td class="num"><button type="button" class="status-chip ${cls}" data-cycle-lead="${idx}" style="border:0;cursor:pointer" title="Click to advance status">${escapeHtml(l.status)}</button></td>
+          <td class="num"><button type="button" class="status-chip ${cls}" data-cycle-lead="${idx}" style="border:0;cursor:pointer" title="Click to advance sample status">${escapeHtml(l.status)}</button></td>
         </tr>`;
       }).join("");
     }
@@ -522,7 +669,11 @@
       reqEl.innerHTML = ws.requests.map((r) => {
         const cls = r.status === "Completed" ? "status-done" : r.status === "In Progress" ? "status-progress" : "status-open";
         return `<tr>
-          <td><strong style="color:#F5F2EB">${escapeHtml(r.title)}</strong><br><span style="font-size:12px;color:#9BB0A5">${escapeHtml(r.category)} · ${escapeHtml(r.date)}</span></td>
+          <td>
+            <strong style="color:#F5F2EB">${escapeHtml(r.title)}</strong>
+            <span class="sample-tag" style="font-size:9px;margin-left:6px">Sample</span>
+            <br><span style="font-size:12px;color:#9BB0A5">${escapeHtml(r.category)} · ${escapeHtml(r.date)}</span>
+          </td>
           <td class="num"><span class="status-chip ${cls}">${escapeHtml(r.status)}</span></td>
         </tr>`;
       }).join("");
@@ -534,7 +685,7 @@
     renderDemoWorkspace("trades");
   }
 
-  // Interactive lead status cycler inside demo dashboard
+  // Interactive lead status cycler inside sample dashboard
   document.addEventListener("click", (e) => {
     const btn = e.target.closest("[data-cycle-lead]");
     if (!btn) return;
@@ -547,7 +698,7 @@
     renderDemoWorkspace(activeDemoKey);
   });
 
-  // Interactive demo Change Request submission
+  // Interactive sample Change Request submission
   const demoReqForm = document.getElementById("demo-request-form");
   if (demoReqForm) {
     demoReqForm.addEventListener("submit", (e) => {
@@ -569,7 +720,7 @@
       renderDemoWorkspace(activeDemoKey);
       demoReqForm.reset();
       if (noteEl) {
-        noteEl.textContent = "Queued in live demo! In your real client portal, this saves to D1 and notifies our build desk.";
+        noteEl.textContent = "Queued in interactive sample! In your real client portal, this saves to D1 and notifies our build desk.";
       }
     });
   }
@@ -584,7 +735,6 @@
       const raw = (input?.value || "").trim();
       if (!raw) return;
 
-      // Accept either full portal URL or bare client token
       const match = raw.match(/\/p\/([\w-]{20,64})/) || raw.match(/^([\w-]{20,64})$/);
       if (!match) {
         if (err) err.textContent = "Paste your full private portal link or 32-character client token.";

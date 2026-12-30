@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Contact &amp; Free Preview Request | WebsiteRental by SystemsHire</title>
-  <meta name="description" content="Request a free live website preview for your trade, workshop, or equipment hire business — or discuss upgrading into SystemsHire.">
+  <meta name="description" content="Request a free live website preview for your trade, workshop, or equipment hire business — or join the early-access list for SystemsHire tools.">
   <link rel="icon" type="image/svg+xml" href="/favicon.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -16,8 +16,8 @@
 
   <div class="parent-strip">
     <div class="container parent-strip-inner">
-      <div><strong>Direct Support</strong> — New Zealand, Australia, UK &amp; North America.</div>
-      <a href="https://systemshire.com" target="_blank" rel="noopener">Explore Parent Platform: systemshire.com ↗</a>
+      <div><span class="quota-strip-text" data-quota-text>Five free previews each month.</span></div>
+      <a href="https://systemshire.com" target="_blank" rel="noopener">Discover SystemsHire tools ↗</a>
     </div>
   </div>
 
@@ -33,14 +33,14 @@
       <nav aria-label="Primary navigation">
         <ul class="nav-links">
           <li><a href="/industries">Industries</a></li>
-          <li><a href="/#platform">SystemsHire Bridge</a></li>
+          <li><a href="/#platform">SystemsHire Tools</a></li>
           <li><a href="/dashboard">Live Dashboard</a></li>
           <li><a href="/plans">Plans &amp; Pricing</a></li>
           <li><a href="https://systemshire.com" target="_blank" rel="noopener" class="nav-parent">SystemsHire ↗</a></li>
         </ul>
       </nav>
       <div class="nav-actions">
-        <a href="/contact" class="btn btn-brass btn-sm btn-desktop" aria-current="page">Claim Free Preview →</a>
+        <a href="/contact" class="btn btn-brass btn-sm btn-desktop" aria-current="page" data-quota-cta="nav">Claim Free Preview →</a>
         <button id="nav-toggle" class="nav-toggle" type="button" aria-expanded="false" aria-label="Toggle menu">Menu</button>
       </div>
     </div>
@@ -50,14 +50,17 @@
     <section class="section dark-section" style="padding-top:64px">
       <div class="container enquiry-layout">
         <div>
-          <span class="eyebrow">Start With a Private Live Preview</span>
-          <h1>Let's build your preview — zero obligation.</h1>
-          <p class="lead">
-            Send your brief below and we will log it straight into our build desk. Whether you need Pillar 1 (WebsiteRental) or want to discuss operational systems on SystemsHire, one conversation covers both.
+          <span class="eyebrow" data-quota-eyebrow>Start With a Private Live Preview</span>
+          <h1 data-quota-form-heading>Let's build your preview — zero obligation.</h1>
+          <div style="margin:16px 0 18px">
+            <span class="quota-pill" data-quota-pill><span data-quota-text>Five free previews each month.</span></span>
+          </div>
+          <p class="lead" data-quota-form-lead>
+            Send your brief below and we will log it straight into our build desk. Whether you want a free website preview or want to be first in line for the operational tools we're building at SystemsHire, one form covers both.
           </p>
           <div class="contact-meta-card">
             <div><strong>Direct Contact:</strong></div>
-            <div>Email: <a href="mailto:richard@websiterental.co.nz">richard@websiterental.co.nz</a></div>
+            <div>Email: <a href="mailto:richard@systemshire.com">richard@systemshire.com</a></div>
             <div>Phone / SMS: <a href="tel:+64220200202">+64 22 020 0202</a></div>
             <div>Base: New Zealand · Serving NZ, AU, UK, US &amp; Canada</div>
             <div>Parent Platform: <a href="https://systemshire.com" target="_blank" rel="noopener">systemshire.com ↗</a></div>
@@ -74,7 +77,7 @@
             <div class="form-grid">
               <div class="field">
                 <label for="enquiry-business">Business name *</label>
-                <input id="enquiry-business" name="business_name" type="text" required placeholder="e.g. Harbour Marine &amp; Diesel">
+                <input id="enquiry-business" name="business_name" type="text" required placeholder="Your business name">
               </div>
               <div class="field">
                 <label for="enquiry-name">Your name</label>
@@ -120,9 +123,10 @@
               <div class="field">
                 <label for="enquiry-interest">Primary goal</label>
                 <select id="enquiry-interest" name="interest">
-                  <option value="website_preview">Free Live Website Preview</option>
-                  <option value="website_plus_systemshire">Website + SystemsHire Roadmap</option>
-                  <option value="systemshire_upgrade">SystemsHire Operations Module</option>
+                  <option value="website_preview" data-quota-interest-preview>Free Live Website Preview</option>
+                  <option value="systemshire_early_access">SystemsHire — Be first in line</option>
+                  <option value="website_plus_systemshire">Free Website Preview + SystemsHire early access</option>
+                  <option value="dashboard_demo">Walkthrough of Client Dashboard</option>
                 </select>
               </div>
               <div class="field full">
@@ -130,11 +134,15 @@
                 <input id="enquiry-url" name="current_url" type="text" placeholder="https://yourbusiness.com">
               </div>
               <div class="field full">
+                <label for="enquiry-current-tools">What do you use now for bookings, jobs and timesheets? (optional)</label>
+                <input id="enquiry-current-tools" name="current_tools" type="text" placeholder="e.g. Spreadsheets, paper job cards, Xero, Tradify, ServiceM8, or nothing formal yet">
+              </div>
+              <div class="field full">
                 <label for="enquiry-notes">Brief notes (optional)</label>
                 <textarea id="enquiry-notes" name="notes" rows="3" placeholder="Tell us your core services, region, and goals."></textarea>
               </div>
               <div class="field full">
-                <button type="submit" class="btn btn-brass" style="width:100%">Claim My Free Live Preview →</button>
+                <button type="submit" class="btn btn-brass" style="width:100%" data-quota-submit>Claim My Free Live Preview →</button>
               </div>
             </div>
             <div id="enquiry-status" class="form-status" role="status" aria-live="polite"></div>
@@ -159,6 +167,7 @@
     </div>
   </footer>
 
+  <!--WR_QUOTA_SCRIPT-->
   <script src="/app.js"></script>
 </body>
 </html>
